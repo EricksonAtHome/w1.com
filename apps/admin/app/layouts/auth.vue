@@ -1,11 +1,11 @@
 <template>
-  <div class="w1-login-shell">
+  <div class="arabicdiraco-login-shell">
     <slot />
   </div>
 </template>
 
 <style scoped>
-.w1-login-shell {
+.arabicdiraco-login-shell {
   min-height: 100vh;
   background: #f1f1f1;
 }

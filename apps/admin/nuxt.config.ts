@@ -5,16 +5,16 @@ export default defineNuxtConfig({
 
   ssr: true,
 
-  css: ['~/assets/css/main.css'],
+  css: ['~/assets/css/main.css', '~/assets/css/sites.css', '~/assets/css/cms.css', '~/assets/css/brokerage.css'],
 
   app: {
     head: {
       title: 'CMS',
-      titleTemplate: 'W1 Admin | %s',
+      titleTemplate: 'Arabic Diraco Admin | %s',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Official W1.com CMS, Editorial, Moderation, and Operations Platform' },
+        { name: 'description', content: 'Official ArabicDiraco CMS, Editorial, Moderation, and Operations Platform' },
         { name: 'robots', content: 'noindex, nofollow' },
       ],
       link: [
@@ -28,9 +28,9 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
-    w1InternalApiUrl: process.env.INTERNAL_W1_API_URL || process.env.W1_API_URL || 'http://localhost:5000',
+    arabicDiracoInternalApiUrl: process.env.INTERNAL_ARABICDIRACO_API_URL || process.env.ARABICDIRACO_API_URL || 'http://localhost:5000',
     public: {
-      w1ApiUrl: process.env.NUXT_PUBLIC_W1_API_URL || process.env.PUBLIC_W1_API_URL || 'http://localhost:5000',
+      arabicDiracoApiUrl: process.env.NUXT_PUBLIC_ARABICDIRACO_API_URL || process.env.PUBLIC_ARABICDIRACO_API_URL || 'http://localhost:5000',
     },
   },
 

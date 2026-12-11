@@ -20,18 +20,18 @@ Content-Type: application/json
 {
   "apiKey": {
     "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-    "keyPrefix": "w1_live_a1b2",
+    "keyPrefix": "arabicdiraco_live_a1b2",
     "name": "Production Ingestion Worker",
     "environment": "PRODUCTION",
     "status": "ACTIVE",
     "scopes": "news:read,podcasts:read,audio:read",
     "createdAtUtc": "2026-09-12T17:00:00Z"
   },
-  "plainTextApiKey": "w1_live_a1b2c3d4e5f678901234567890abcdef"
+  "plainTextApiKey": "arabicdiraco_live_a1b2c3d4e5f678901234567890abcdef"
 }
 ```
 > [!IMPORTANT]
-> The `plainTextApiKey` is only displayed once upon creation. W1 stores only a cryptographically secure one-way hash (`SHA-256`).
+> The `plainTextApiKey` is only displayed once upon creation. Arabic Diraco stores only a cryptographically secure one-way hash (`SHA-256`).
 
 ## Zero-Downtime Key Rotation
 To rotate an API key without service interruption:

@@ -1,0 +1,229 @@
+{
+ "description": "Shared licence-policy test vectors: the API (C#) and tools/supplychain (Python) must give the same answers.",
+ "cases": [
+  {
+   "expression": "MIT",
+   "class": "permissive",
+   "outcomes": {
+    "library": "allowed",
+    "service": "allowed",
+    "tool": "allowed",
+    "reference": "allowed"
+   }
+  },
+  {
+   "expression": "mit",
+   "class": "permissive",
+   "outcomes": {
+    "library": "allowed"
+   }
+  },
+  {
+   "expression": "MIT OR Apache-2.0",
+   "class": "permissive",
+   "outcomes": {
+    "library": "allowed"
+   }
+  },
+  {
+   "expression": "(MIT OR GPL-3.0-only)",
+   "class": "permissive",
+   "outcomes": {
+    "library": "allowed"
+   }
+  },
+  {
+   "expression": "MIT AND GPL-3.0-only",
+   "class": "strong-copyleft",
+   "outcomes": {
+    "library": "forbidden",
+    "service": "owner",
+    "tool": "allowed"
+   }
+  },
+  {
+   "expression": "GPL-2.0-only WITH Classpath-exception-2.0",
+   "class": "weak-copyleft",
+   "outcomes": {
+    "library": "review"
+   }
+  },
+  {
+   "expression": "Apache-2.0 WITH LLVM-exception",
+   "class": "permissive",
+   "outcomes": {
+    "library": "allowed"
+   }
+  },
+  {
+   "expression": "AGPL-3.0-only",
+   "class": "network-copyleft",
+   "outcomes": {
+    "library": "forbidden",
+    "service": "owner",
+    "tool": "review",
+    "reference": "allowed"
+   }
+  },
+  {
+   "expression": "AGPL-3.0",
+   "class": "network-copyleft",
+   "outcomes": {
+    "library": "forbidden"
+   }
+  },
+  {
+   "expression": "SSPL-1.0",
+   "class": "source-available",
+   "outcomes": {
+    "library": "forbidden",
+    "service": "owner",
+    "tool": "owner"
+   }
+  },
+  {
+   "expression": "BUSL-1.1",
+   "class": "source-available",
+   "outcomes": {
+    "service": "owner"
+   }
+  },
+  {
+   "expression": "LGPL-2.1-or-later",
+   "class": "weak-copyleft",
+   "outcomes": {
+    "library": "review",
+    "service": "allowed"
+   }
+  },
+  {
+   "expression": "MPL-2.0",
+   "class": "weak-copyleft",
+   "outcomes": {
+    "library": "review"
+   }
+  },
+  {
+   "expression": "Apache License, Version 2.0",
+   "class": "permissive",
+   "outcomes": {
+    "library": "allowed"
+   }
+  },
+  {
+   "expression": "MIT/X11",
+   "class": "permissive",
+   "outcomes": {
+    "library": "allowed"
+   }
+  },
+  {
+   "expression": "LicenseRef-Commercial",
+   "class": "commercial",
+   "outcomes": {
+    "library": "owner",
+    "reference": "allowed"
+   }
+  },
+  {
+   "expression": "LicenseRef-something-else",
+   "class": "unknown",
+   "outcomes": {
+    "library": "review",
+    "reference": "allowed"
+   }
+  },
+  {
+   "expression": "",
+   "class": "unknown",
+   "outcomes": {
+    "library": "review"
+   }
+  },
+  {
+   "expression": null,
+   "class": "unknown",
+   "outcomes": {
+    "library": "review"
+   }
+  },
+  {
+   "expression": "NOASSERTION",
+   "class": "unknown",
+   "outcomes": {
+    "service": "review"
+   }
+  },
+  {
+   "expression": "MIT AND (Apache-2.0 OR GPL-3.0-only)",
+   "class": "permissive",
+   "outcomes": {
+    "library": "allowed"
+   }
+  },
+  {
+   "expression": "(MIT",
+   "class": "unknown",
+   "outcomes": {
+    "library": "review"
+   }
+  },
+  {
+   "expression": "MIT OR",
+   "class": "unknown",
+   "outcomes": {
+    "library": "review"
+   }
+  },
+  {
+   "expression": "Elastic-2.0 OR AGPL-3.0-only OR SSPL-1.0",
+   "class": "network-copyleft",
+   "outcomes": {
+    "library": "forbidden",
+    "service": "owner"
+   }
+  },
+  {
+   "expression": "GPL-3.0+",
+   "class": "strong-copyleft",
+   "outcomes": {
+    "library": "forbidden"
+   }
+  },
+  {
+   "expression": "BSD",
+   "class": "permissive",
+   "outcomes": {
+    "library": "allowed"
+   }
+  },
+  {
+   "expression": "UNLICENSED",
+   "class": "unknown",
+   "outcomes": {
+    "library": "review"
+   }
+  },
+  {
+   "expression": "0BSD OR AGPL-3.0-only",
+   "class": "permissive",
+   "outcomes": {
+    "library": "allowed"
+   }
+  },
+  {
+   "expression": "CC-BY-4.0",
+   "class": "permissive",
+   "outcomes": {
+    "library": "allowed"
+   }
+  },
+  {
+   "expression": "OFL-1.1 AND MIT",
+   "class": "permissive",
+   "outcomes": {
+    "library": "allowed"
+   }
+  }
+ ]
+}

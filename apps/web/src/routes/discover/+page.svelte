@@ -9,26 +9,29 @@
 </script>
 
 <SeoHead
-  title="Discover — Cross-Format Media Explorer | W1"
-  description="Explore trending journalism, podcasts, master audio tracks, and digital books curated across the W1 ecosystem."
+  title="Discover — Cross-Format Media Explorer | Arabic Diraco"
+  description="Explore trending journalism, podcasts, master audio tracks, and digital books curated across the Arabic Diraco ecosystem."
 />
 
+<div class="ad-band">
+  <div class="ad-band-inner">
+    <h1 class="ad-title">Discover Arabic Diraco</h1>
+    <p class="ad-subtitle">Curated stories, sound, and literature brought together in one unified feed.</p>
+  </div>
+</div>
+
 <div class="container discover-page">
-  <header class="page-header">
-    <h1 class="page-title">Discover W1</h1>
-    <p class="page-subtitle">Curated stories, sound, and literature brought together in one unified feed.</p>
-  </header>
 
   <!-- Featured Discoveries -->
   {#if feed?.featured && feed.featured.length > 0}
     <section class="discover-section" aria-labelledby="featured-heading">
       <h2 id="featured-heading" class="section-title">Editor's Picks</h2>
-      <div class="media-grid">
+      <div class="media-grid ad-swipe">
         {#each feed.featured as item}
           <MediaCard
             id={item.id}
             title={item.title}
-            creator={item.creator?.displayName || item.creator?.username || 'W1'}
+            creator={item.creator?.displayName || item.creator?.username || 'Arabic Diraco'}
             artworkUrl={item.imageUrl}
             type={item.type.toLowerCase() === 'podcast' ? 'podcast' : item.type.toLowerCase() === 'book' ? 'book' : 'audio'}
             href="/{item.type.toLowerCase()}s/{item.id}"
@@ -43,7 +46,7 @@
   {#if data.trending && data.trending.length > 0}
     <section class="discover-section" aria-labelledby="trending-heading">
       <h2 id="trending-heading" class="section-title">Trending Across Formats</h2>
-      <div class="trending-grid">
+      <div class="trending-grid ad-swipe">
         {#each data.trending as trend, idx}
           <div class="trending-card">
             <span class="trend-rank">0{idx + 1}</span>
@@ -67,12 +70,12 @@
   {#if feed?.forYou && feed.forYou.length > 0}
     <section class="discover-section" aria-labelledby="for-you-heading">
       <h2 id="for-you-heading" class="section-title">Recommended For You</h2>
-      <div class="media-grid">
+      <div class="media-grid ad-swipe">
         {#each feed.forYou as item}
           <MediaCard
             id={item.id}
             title={item.title}
-            creator={item.creator?.displayName || item.creator?.username || 'W1'}
+            creator={item.creator?.displayName || item.creator?.username || 'Arabic Diraco'}
             artworkUrl={item.imageUrl}
             type={item.type.toLowerCase() === 'podcast' ? 'podcast' : item.type.toLowerCase() === 'book' ? 'book' : 'audio'}
             href="/{item.type.toLowerCase()}s/{item.id}"
@@ -95,26 +98,6 @@
   .discover-page {
     padding-top: 2rem;
     padding-bottom: 5rem;
-  }
-
-  .page-header {
-    margin-bottom: 3rem;
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 1.5rem;
-  }
-
-  .page-title {
-    font-size: 2.5rem;
-    font-weight: 900;
-    letter-spacing: -0.03em;
-    color: var(--text-primary);
-  }
-
-  .page-subtitle {
-    font-size: 1.125rem;
-    color: var(--text-secondary);
-    margin-top: 0.5rem;
-    max-width: 680px;
   }
 
   .discover-section {

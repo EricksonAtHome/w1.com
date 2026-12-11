@@ -11,11 +11,11 @@
    - Verify AWS S3 / Google Cloud Storage health dashboard in the target region.
 2. **Test Credentials & Bucket Access**:
    ```bash
-   aws s3 ls s3://w1-media-production/ --region us-east-1
+   aws s3 ls s3://arabicdiraco-media-production/ --region us-east-1
    ```
 3. **Inspect Application Error Logs**:
    ```bash
-   kubectl logs -l app=w1-api --tail=100 | grep "StorageException"
+   kubectl logs -l app=arabicdiraco-api --tail=100 | grep "StorageException"
    ```
 
 ## 3. Mitigation Procedures

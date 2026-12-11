@@ -1,6 +1,6 @@
 import { redirect, fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import type { ContentType } from '@w1/sdk';
+import type { ContentType } from '@arabicdiraco/sdk';
 
 export const load: PageServerLoad = async ({ locals, url }) => {
   if (!locals.user) {
@@ -10,7 +10,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
   const type = (url.searchParams.get('type') as ContentType) || undefined;
   const page = parseInt(url.searchParams.get('page') || '1', 10);
 
-  const savedRes = await locals.w1.getSavedItems(type, page, 24).catch(() => ({ items: [], totalCount: 0 }));
+  const savedRes = await locals.arabicdiraco.getSavedItems(type, page, 24).catch(() => ({ items: [], totalCount: 0 }));
 
   return {
     savedItems: savedRes.items,
@@ -34,7 +34,7 @@ export const actions: Actions = {
     }
 
     try {
-      await locals.w1.removeSavedItem(id);
+      await locals.arabicdiraco.removeSavedItem(id);
       return { success: true };
     } catch {
       return fail(500, { error: 'Failed to remove saved item' });

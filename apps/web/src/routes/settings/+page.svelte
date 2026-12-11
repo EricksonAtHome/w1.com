@@ -12,16 +12,19 @@
 </script>
 
 <SeoHead
-  title="Account Settings — W1"
+  title="Account Settings — Arabic Diraco"
   description="Manage your account profile, privacy, playback preferences, and active devices."
   noIndex={true}
 />
 
+<div class="ad-band">
+  <div class="ad-band-inner">
+    <h1 class="ad-title">Settings</h1>
+    <p class="ad-subtitle">Configure your public presence, playback behavior, and account security.</p>
+  </div>
+</div>
+
 <div class="container settings-page">
-  <header class="page-header">
-    <h1 class="page-title">Settings</h1>
-    <p class="page-subtitle">Configure your public presence, playback behavior, and account security.</p>
-  </header>
 
   <!-- Settings Tabs -->
   <div class="settings-tabs" role="tablist">
@@ -62,63 +65,22 @@
       <section aria-labelledby="profile-section-title" class="settings-section">
         <h2 id="profile-section-title" class="section-title">Public Profile</h2>
 
-        {#if form?.profileSuccess}
-          <div class="alert alert-success">Profile successfully updated.</div>
-        {/if}
+        <p class="account-note">
+          Your name, photo, email address and password belong to your DIRACO account and are managed centrally.
+        </p>
 
-        <form
-          method="POST"
-          action="?/updateProfile"
-          class="settings-form"
-          use:enhance={() => {
-            isSubmitting = true;
-            return async ({ update }) => {
-              isSubmitting = false;
-              await update();
-            };
-          }}
-        >
-          <div class="form-group">
-            <label for="displayName" class="form-label">Display Name</label>
-            <input
-              type="text"
-              id="displayName"
-              name="displayName"
-              value={data.user.displayName}
-              class="form-input"
-              required
-            />
-          </div>
+        <dl class="account-details">
+          <dt>Name</dt>
+          <dd>{data.user.displayName}</dd>
+          <dt>Email</dt>
+          <dd>{data.user.email}</dd>
+        </dl>
 
-          <div class="form-group">
-            <label for="avatarUrl" class="form-label">Avatar Image URL</label>
-            <input
-              type="url"
-              id="avatarUrl"
-              name="avatarUrl"
-              value={data.user.avatarUrl || ''}
-              class="form-input"
-              placeholder="https://example.com/avatar.jpg"
-            />
-          </div>
-
-          <div class="form-group">
-            <label for="bio" class="form-label">Bio</label>
-            <textarea
-              id="bio"
-              name="bio"
-              rows="4"
-              class="form-input"
-              placeholder="Tell other readers and listeners about yourself..."
-            >{data.user.bio || ''}</textarea>
-          </div>
-
+        {#if data.accountUrl}
           <div class="form-actions">
-            <Button type="submit" variant="primary" loading={isSubmitting}>
-              Save Profile
-            </Button>
+            <Button href={data.accountUrl} variant="primary">Manage DIRACO account</Button>
           </div>
-        </form>
+        {/if}
       </section>
     {:else if activeTab === 'preferences'}
       <section aria-labelledby="pref-section-title" class="settings-section">
@@ -149,7 +111,7 @@
               />
               <div class="checkbox-text">
                 <span class="checkbox-label">Personalized Recommendations</span>
-                <span class="checkbox-desc">Allow W1 to tailor your home feed and discoveries based on reading and listening history.</span>
+                <span class="checkbox-desc">Allow Arabic Diraco to tailor your home feed and discoveries based on reading and listening history.</span>
               </div>
             </label>
 
@@ -181,7 +143,7 @@
           <div class="alert alert-success">{form.message}</div>
         {/if}
 
-        <p class="section-desc">Manage the devices and browser sessions authenticated to your W1 account.</p>
+        <p class="section-desc">Manage the devices and browser sessions authenticated to your Arabic Diraco account.</p>
 
         <div class="devices-list">
           {#if data.devices && data.devices.length > 0}
@@ -236,23 +198,6 @@
     padding-bottom: 5rem;
   }
 
-  .page-header {
-    margin-bottom: 2rem;
-  }
-
-  .page-title {
-    font-size: 2.5rem;
-    font-weight: 900;
-    letter-spacing: -0.03em;
-    color: var(--text-primary);
-  }
-
-  .page-subtitle {
-    font-size: 1.125rem;
-    color: var(--text-secondary);
-    margin-top: 0.5rem;
-  }
-
   .settings-tabs {
     display: flex;
     gap: 1.5rem;
@@ -298,28 +243,6 @@
     gap: 1.5rem;
   }
 
-  .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-
-  .form-label {
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--text-primary);
-  }
-
-  .form-input {
-    width: 100%;
-    padding: 0.65rem 0.85rem;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border-color);
-    background: var(--bg-secondary);
-    color: var(--text-primary);
-    font-size: 0.9375rem;
-  }
-
   .form-checkbox-group {
     display: flex;
     flex-direction: column;
@@ -358,6 +281,31 @@
 
   .form-actions {
     margin-top: 1rem;
+  }
+
+  .account-note {
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    margin-bottom: 1.25rem;
+  }
+
+  .account-details {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.5rem 1.5rem;
+    margin: 0;
+  }
+
+  .account-details dt {
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .account-details dd {
+    margin: 0;
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
   }
 
   .alert-success {
@@ -431,7 +379,7 @@
 
   .btn-revoke {
     padding: 0.5rem 1.25rem;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-md);
     background: var(--danger);
     color: #FFFFFF;
     font-weight: 700;

@@ -1,4 +1,4 @@
-# W1.com — Data Flow & Request Lifecycles
+# Arabic Diraco — Data Flow & Request Lifecycles
 
 ## 1. HTTP Request Lifecycle
 
@@ -14,7 +14,7 @@ sequenceDiagram
     participant AUTH as Authentication / Authorization
     participant CTRL as API Controller
     participant SVC as Application Service
-    participant DB as W1DbContext / Database
+    participant DB as ArabicDiracoDbContext / Database
 
     Client->>CID: HTTP Request (Optional X-Request-ID)
     CID->>CID: Generate or attach CorrelationId to HttpContext & LogContext
@@ -56,7 +56,7 @@ sequenceDiagram
     participant VAL as UploadValidationService
     participant STOR as StorageService (S3 / GCS)
     participant JOB as MediaProcessingJobService
-    participant DB as W1DbContext
+    participant DB as ArabicDiracoDbContext
     participant WORKER as MediaProcessingBackgroundWorker
     participant PROC as MediaProcessor (FFmpeg / HLS)
     participant HUB as MediaProcessingHub (SignalR)

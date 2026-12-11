@@ -3,8 +3,8 @@
 ### Request
 ```http
 GET /api/v1/news HTTP/1.1
-Host: api.w1.com
-X-API-Key: w1_live_prod_key_1234567890abcdef
+Host: api.diraco.com
+X-API-Key: arabicdiraco_live_prod_key_1234567890abcdef
 ```
 
 ### Response

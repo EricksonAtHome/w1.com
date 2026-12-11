@@ -9,8 +9,8 @@
 </script>
 
 <SeoHead
-  title="{statusCode} - Error | W1"
-  description="An error occurred while loading this page on W1."
+  title="{statusCode} - Error | Arabic Diraco"
+  description="An error occurred while loading this page on Arabic Diraco."
   noIndex={true}
 />
 

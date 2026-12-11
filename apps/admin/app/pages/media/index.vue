@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const client = useW1Client();
+const client = useArabicDiracoClient();
 const mediaItems = ref<any[]>([]);
 const totalCount = ref(0);
 
@@ -17,7 +17,7 @@ onMounted(async () => {
     <div class="page-header">
       <div>
         <h1 class="page-title">Central Media Library</h1>
-        <p class="page-desc">Search and inspect all uploaded assets across W1 services</p>
+        <p class="page-desc">Search and inspect all uploaded assets across Arabic Diraco services</p>
       </div>
     </div>
     <div class="table-container">

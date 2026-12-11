@@ -487,8 +487,8 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: var(--text-primary);
-    color: var(--bg-primary);
+    background: var(--ad-palm);
+    color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -603,7 +603,7 @@
     font-weight: 700;
     background: var(--accent);
     color: #FFFFFF;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-md);
     padding: 0.1rem 0.3rem;
   }
 

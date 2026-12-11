@@ -4,7 +4,7 @@
   import SeoHead from '$components/common/SeoHead.svelte';
   import EmptyState from '$components/common/EmptyState.svelte';
   import { createNotificationHub } from '$lib/services/signalr';
-  import type { NotificationItem } from '@w1/sdk';
+  import type { NotificationItem } from '@arabicdiraco/sdk';
 
   export let data;
 
@@ -46,17 +46,17 @@
 </script>
 
 <SeoHead
-  title="Notifications — W1"
-  description="Stay updated with new publications, replies, and system alerts on W1."
+  title="Notifications — Arabic Diraco"
+  description="Stay updated with new publications, replies, and system alerts on Arabic Diraco."
   noIndex={true}
 />
 
-<div class="container notifications-page">
-  <header class="page-header">
+<div class="ad-band">
+  <div class="ad-band-inner">
     <div class="header-row">
       <div>
-        <h1 class="page-title">Notifications</h1>
-        <p class="page-subtitle">Alerts, mentions, and updates from creators you follow.</p>
+        <h1 class="ad-title">Notifications</h1>
+        <p class="ad-subtitle">Alerts, mentions, and updates from creators you follow.</p>
       </div>
 
       {#if notificationsList.length > 0}
@@ -65,7 +65,10 @@
         </form>
       {/if}
     </div>
-  </header>
+  </div>
+</div>
+
+<div class="container notifications-page">
 
   {#if notificationsList && notificationsList.length > 0}
     <div class="notifications-list">
@@ -119,12 +122,6 @@
     padding-bottom: 5rem;
   }
 
-  .page-header {
-    margin-bottom: 2.5rem;
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 1.5rem;
-  }
-
   .header-row {
     display: flex;
     justify-content: space-between;
@@ -133,25 +130,12 @@
     gap: 1rem;
   }
 
-  .page-title {
-    font-size: 2.5rem;
-    font-weight: 900;
-    letter-spacing: -0.03em;
-    color: var(--text-primary);
-  }
-
-  .page-subtitle {
-    font-size: 1.125rem;
-    color: var(--text-secondary);
-    margin-top: 0.5rem;
-  }
-
   .btn-mark-all {
     font-size: 0.8125rem;
     font-weight: 600;
     color: var(--accent);
     padding: 0.4rem 0.8rem;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-md);
     background: var(--bg-secondary);
     transition: all 0.15s ease;
   }
@@ -245,7 +229,7 @@
   .btn-mark-read {
     color: var(--text-muted);
     padding: 0.35rem;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-md);
   }
 
   .btn-mark-read:hover {

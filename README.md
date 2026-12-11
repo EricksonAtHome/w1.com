@@ -1,8 +1,8 @@
-# W1.com — Modular Digital Publishing & Audio Platform Backend
+# Arabic Diraco — Modular Digital Publishing & Audio Platform Backend
 
 A modular, production-ready backend API built with **C# and .NET 9.0** following **Clean Architecture / Hexagonal Architecture** principles.
 
-W1.com powers a next-generation digital publishing and audio platform unifying journalism, long-form editorial, podcasts, music, live radio broadcasting, digital books, social engagement, and content distribution into an enterprise-grade ecosystem.
+Arabic Diraco powers a next-generation digital publishing and audio platform unifying journalism, long-form editorial, podcasts, music, live radio broadcasting, digital books, social engagement, and content distribution into an enterprise-grade ecosystem.
 
 > **Note**: This repository contains strictly the **backend and API services**. No frontend UI or client code is included.
 
@@ -77,8 +77,8 @@ W1.com powers a next-generation digital publishing and audio platform unifying j
 Clone the repository and enter the project directory:
 
 ```bash
-git clone https://github.com/w1fdn/w1.com.git
-cd w1.com
+git clone https://github.com/arabicdiraco/arabicdiraco.git
+cd arabicdiraco
 ```
 
 Restore all NuGet dependencies across the solution:
@@ -109,21 +109,21 @@ The configuration keys are documented below:
 |---|---|---|
 | `ASPNETCORE_ENVIRONMENT` | ASP.NET Core hosting environment | `Development` |
 | `ASPNETCORE_URLS` | Binding URLs and ports for the web server | `http://+:5000` |
-| `ConnectionStrings__DefaultConnection` | PostgreSQL connection string | `Host=localhost;Port=5432;Database=w1_db;Username=w1_user;Password=w1_secure_password_2026!` |
+| `ConnectionStrings__DefaultConnection` | PostgreSQL connection string | `Host=localhost;Port=5432;Database=arabicdiraco_db;Username=arabicdiraco_user;Password=arabicdiraco_secure_password_2026!` |
 | `ConnectionStrings__Redis` | Redis host & port (or leave blank to use in-memory cache fallback) | `localhost:6379` |
 | `Jwt__Secret` | Cryptographic secret for signing JWT HMAC-SHA256 tokens (min 32 chars). In Production the value must **not** contain `SuperSecret` or `DevSecret`. | set via `JWT_SECRET` / env |
-| `Jwt__Issuer` | Valid token issuer | `https://w1.com` |
-| `Jwt__Audience` | Valid token audience | `https://w1.com` |
+| `Jwt__Issuer` | Valid token issuer | `https://diraco.com` |
+| `Jwt__Audience` | Valid token audience | `https://diraco.com` |
 | `Jwt__AccessTokenMinutes` | JWT access token lifespan in minutes | `60` |
 | `App__BaseUrl` | Public base URL for media generation and feeds | `http://localhost:5000` |
 | `Storage__Provider` | Storage backend provider (`Local`, `S3`, `MinIO`, `R2`) | `Local` |
-| `Storage__Bucket` | Object storage bucket name | `w1-media` |
+| `Storage__Bucket` | Object storage bucket name | `arabicdiraco-media` |
 | `Storage__Endpoint` | S3 / MinIO API endpoint (omit for AWS default) | `http://localhost:9000` |
 | `Storage__AccessKey` | Storage access key ID | `minioadmin` |
 | `Storage__SecretKey` | Storage secret access key | `minioadmin` |
-| `POSTGRES_DB` | Database name for PostgreSQL Docker container | `w1_db` |
-| `POSTGRES_USER` | Username for PostgreSQL Docker container | `w1_user` |
-| `POSTGRES_PASSWORD` | Password for PostgreSQL Docker container | `w1_secure_password_2026!` |
+| `POSTGRES_DB` | Database name for PostgreSQL Docker container | `arabicdiraco_db` |
+| `POSTGRES_USER` | Username for PostgreSQL Docker container | `arabicdiraco_user` |
+| `POSTGRES_PASSWORD` | Password for PostgreSQL Docker container | `arabicdiraco_secure_password_2026!` |
 
 ---
 
@@ -145,27 +145,27 @@ The root `Dockerfile` builds the production API image. Configuration is supplied
 
 ```bash
 docker login
-docker build -t ericksonholding/w1.com:latest .
+docker build -t ericksonholding/arabicdiraco-api:latest .
 docker run -p 5000:5000 \
-  -e ConnectionStrings__DefaultConnection="Host=HOST;Port=5432;Database=w1_db;Username=USER;Password=PASSWORD" \
+  -e ConnectionStrings__DefaultConnection="Host=HOST;Port=5432;Database=arabicdiraco_db;Username=USER;Password=PASSWORD" \
   -e Jwt__Secret="REPLACE_WITH_A_32_PLUS_CHAR_SECRET" \
-  ericksonholding/w1.com:latest
-docker push ericksonholding/w1.com:latest
+  ericksonholding/arabicdiraco-api:latest
+docker push ericksonholding/arabicdiraco-api:latest
 ```
 
 Versioned releases:
 
 ```bash
-docker build --build-arg BUILD_VERSION=1.0.0 -t ericksonholding/w1.com:1.0.0 -t ericksonholding/w1.com:latest .
-docker push ericksonholding/w1.com:1.0.0
-docker push ericksonholding/w1.com:latest
+docker build --build-arg BUILD_VERSION=1.0.0 -t ericksonholding/arabicdiraco-api:1.0.0 -t ericksonholding/arabicdiraco-api:latest .
+docker push ericksonholding/arabicdiraco-api:1.0.0
+docker push ericksonholding/arabicdiraco-api:latest
 ```
 
 Companion frontend images (optional):
 
-- [`ericksonholding/w1.com`](https://hub.docker.com/r/ericksonholding/w1.com) — API (port 5000)
-- [`ericksonholding/w1-web`](https://hub.docker.com/r/ericksonholding/w1-web) — public site (port 3000)
-- [`ericksonholding/w1-admin`](https://hub.docker.com/r/ericksonholding/w1-admin) — admin CMS (port 3001)
+- [`ericksonholding/arabicdiraco-api`](https://hub.docker.com/r/ericksonholding/arabicdiraco-api) — API (port 5000)
+- [`ericksonholding/arabicdiraco-web`](https://hub.docker.com/r/ericksonholding/arabicdiraco-web) — public site (port 3000)
+- [`ericksonholding/arabicdiraco-admin`](https://hub.docker.com/r/ericksonholding/arabicdiraco-admin) — admin CMS (port 3001)
 
 ```bash
 # Pull published images instead of building from source
@@ -197,16 +197,16 @@ The application utilizes EF Core with automatic migration and seeding on startup
 
 ### Default Seed Credentials
 
-All seeded accounts share the default password **`W1Platform2025!`**:
+All seeded accounts share the default password **`ArabicDiracoPlatform2025!`**:
 
 | Email | Role | Description |
 |---|---|---|
-| `admin@w1.com` | `Admin` | System administrator with full moderation, station, and ops access. |
-| `editor@w1.com` | `Editor` | Editorial director with news publishing and book creation privileges. |
-| `journalist@w1.com` | `Journalist` | Senior investigative journalist at W1 Media. |
-| `creator@w1.com` | `Creator` | Verified ambient composer and podcast host (Alex Vance). |
-| `alex@w1.com` | `Creator` | Verified sound designer and electronic producer. |
-| `listener@w1.com` | `User` | Standard listener/reader user account (David Miller). |
+| `admin@diraco.com` | `Admin` | System administrator with full moderation, station, and ops access. |
+| `editor@diraco.com` | `Editor` | Editorial director with news publishing and book creation privileges. |
+| `journalist@diraco.com` | `Journalist` | Senior investigative journalist at Arabic Diraco Media. |
+| `creator@diraco.com` | `Creator` | Verified ambient composer and podcast host (Alex Vance). |
+| `alex@diraco.com` | `Creator` | Verified sound designer and electronic producer. |
+| `listener@diraco.com` | `User` | Standard listener/reader user account (David Miller). |
 
 ---
 
@@ -217,7 +217,7 @@ If you are running PostgreSQL locally or via Docker without running the API cont
 1. Ensure PostgreSQL is running on port 5432.
 2. Start the API using the .NET CLI:
    ```bash
-   dotnet run --project src/W1.Api/W1.Api.csproj
+   dotnet run --project src/ArabicDiraco.Api/ArabicDiraco.Api.csproj
    ```
 3. The API will listen on `http://localhost:5000` (or `https://localhost:5001`).
 
@@ -231,7 +231,7 @@ The API automatically provides interactive Swagger / OpenAPI 3.0 documentation:
 
 ### Testing Authenticated Endpoints in Swagger:
 1. Open [http://localhost:5000/swagger](http://localhost:5000/swagger).
-2. Execute `POST /api/v1/auth/login` with `admin@w1.com` and password `W1Platform2025!`.
+2. Execute `POST /api/v1/auth/login` with `admin@diraco.com` and password `ArabicDiracoPlatform2025!`.
 3. Copy the `accessToken` string from the JSON response.
 4. Click the green **Authorize** button at the top right of the Swagger UI.
 5. In the value box, enter:
@@ -244,11 +244,11 @@ The API automatically provides interactive Swagger / OpenAPI 3.0 documentation:
 
 ## 8. Authentication Flow
 
-W1.com implements secure JWT authentication with sliding refresh token rotation:
+Arabic Diraco implements secure JWT authentication with sliding refresh token rotation:
 
 ```
 ┌──────────┐                 ┌──────────┐                 ┌────────────┐
-│  Client  │                 │  W1 API  │                 │ PostgreSQL │
+│  Client  │                 │  Arabic Diraco API  │                 │ PostgreSQL │
 └────┬─────┘                 └────┬─────┘                 └─────┬──────┘
      │ 1. POST /auth/login        │                             │
      ├───────────────────────────>│ Verify BCrypt hash          │
@@ -306,8 +306,8 @@ curl -X POST http://localhost:5000/api/v1/auth/register \
 curl -X POST http://localhost:5000/api/v1/auth/login \
   -H "Content-Type: application/json" \
   -d '{
-    "email": "listener@w1.com",
-    "password": "W1Platform2025!"
+    "email": "listener@diraco.com",
+    "password": "ArabicDiracoPlatform2025!"
   }'
 ```
 
@@ -357,9 +357,9 @@ curl -X POST http://localhost:5000/api/v1/news \
   -H "Authorization: Bearer <EDITOR_OR_ADMIN_TOKEN>" \
   -H "Content-Type: application/json" \
   -d '{
-    "title": "Global Media Alliance Announces W1 Integration",
-    "content": "# Official Announcement\n\nW1.com confirms new media syndication partnerships worldwide...",
-    "excerpt": "W1 confirms major syndication partnerships worldwide.",
+    "title": "Global Media Alliance Announces Arabic Diraco Integration",
+    "content": "# Official Announcement\n\nArabic Diraco confirms new media syndication partnerships worldwide...",
+    "excerpt": "Arabic Diraco confirms major syndication partnerships worldwide.",
     "categoryId": "11111111-0000-0000-0000-000000000001",
     "isProfessionalNews": true,
     "isBreakingNews": true,
@@ -374,7 +374,7 @@ curl -X POST http://localhost:5000/api/v1/news \
 curl -X GET "http://localhost:5000/api/v1/news?page=1&pageSize=10"
 
 # Get article details by slug or ID
-curl -X GET http://localhost:5000/api/v1/news/global-media-alliance-announces-w1-integration
+curl -X GET http://localhost:5000/api/v1/news/global-media-alliance-announces-arabicdiraco-integration
 ```
 
 ### 9. Create Podcast & Episode
@@ -555,9 +555,9 @@ curl -X POST http://localhost:5000/api/v1/radio \
   -H "Authorization: Bearer <ADMIN_ACCESS_TOKEN>" \
   -H "Content-Type: application/json" \
   -d '{
-    "name": "W1 Electronic Pulse",
+    "name": "Arabic Diraco Electronic Pulse",
     "genre": "Electronic",
-    "streamUrl": "https://stream.w1.com/live/pulse.aac",
+    "streamUrl": "https://stream.diraco.com/live/pulse.aac",
     "description": "24/7 non-stop ambient, techno and synthwave broadcast.",
     "country": "US",
     "bitrateKbps": 320
@@ -941,7 +941,7 @@ curl -X GET "http://localhost:5000/api/v1/search?q=Clean+Energy&type=news&catego
 
 ## 10. Media Processing Pipeline (Step 3)
 
-The W1.com backend features an enterprise-grade media processing and streaming pipeline designed for high concurrency:
+The Arabic Diraco backend features an enterprise-grade media processing and streaming pipeline designed for high concurrency:
 
 ```
 ┌─────────────────┐       ┌──────────────────────┐       ┌────────────────────────┐
@@ -982,11 +982,11 @@ The W1.com backend features an enterprise-grade media processing and streaming p
 
 ## 11. Content, Discovery & Creator Infrastructure (Step 4)
 
-Step 4 extends W1.com into an advanced multi-format content, creator, and discovery ecosystem:
+Step 4 extends Arabic Diraco into an advanced multi-format content, creator, and discovery ecosystem:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────────────┐
-│                              W1.COM DISCOVERY & CREATOR ENGINE                          │
+│                              ARABIC DIRACO DISCOVERY & CREATOR ENGINE                          │
 └─────────────────────────────────────────────────────────────────────────────────────────┘
         │                                  │                                  │
         ▼                                  ▼                                  ▼
@@ -1035,8 +1035,8 @@ Step 4 extends W1.com into an advanced multi-format content, creator, and discov
 ## 12. Testing Suite
 
 The codebase includes comprehensive unit and integration test suites with **60 passing tests**:
-- **`tests/W1.UnitTests`**: Tests business logic, token rotation, BCrypt hashing, media moderation, upload quotas, audio waveform computation, trending scoring with recency decay, comment moderation rules, domain event dispatching, and channel queues (**27 passing tests**).
-- **`tests/W1.IntegrationTests`**: End-to-end integration tests using `WebApplicationFactory<Program>` with isolated in-memory test databases (**33 passing tests**):
+- **`tests/ArabicDiraco.UnitTests`**: Tests business logic, token rotation, BCrypt hashing, media moderation, upload quotas, audio waveform computation, trending scoring with recency decay, comment moderation rules, domain event dispatching, and channel queues (**27 passing tests**).
+- **`tests/ArabicDiraco.IntegrationTests`**: End-to-end integration tests using `WebApplicationFactory<Program>` with isolated in-memory test databases (**33 passing tests**):
   1. User registration & JWT login
   2. News publishing workflow & authorization gating
   3. Creator podcast & episode creation
@@ -1071,13 +1071,13 @@ The codebase includes comprehensive unit and integration test suites with **60 p
 ### Running Tests:
 ```bash
 # Run all 60 tests in the solution
-dotnet test W1.slnx
+dotnet test ArabicDiraco.slnx
 
 # Run unit tests only (27 tests)
-dotnet test tests/W1.UnitTests/W1.UnitTests.csproj
+dotnet test tests/ArabicDiraco.UnitTests/ArabicDiraco.UnitTests.csproj
 
 # Run integration tests only (33 tests)
-dotnet test tests/W1.IntegrationTests/W1.IntegrationTests.csproj
+dotnet test tests/ArabicDiraco.IntegrationTests/ArabicDiraco.IntegrationTests.csproj
 ```
 
 ---
@@ -1087,15 +1087,15 @@ dotnet test tests/W1.IntegrationTests/W1.IntegrationTests.csproj
 The project strictly follows **Clean Architecture** with four decoupled layers:
 
 ```text
-W1/
+ArabicDiraco/
 ├── src/
-│   ├── W1.Domain/             # Pure enterprise business entities, enums, results
-│   ├── W1.Application/        # Use cases, interfaces, DTOs, service logic, validation
-│   ├── W1.Infrastructure/     # EF Core, PostgreSQL, Redis, MinIO/S3, SignalR, Audio/Image
-│   └── W1.Api/                # REST Controllers, Background Workers, Middleware, Program.cs
+│   ├── ArabicDiraco.Domain/             # Pure enterprise business entities, enums, results
+│   ├── ArabicDiraco.Application/        # Use cases, interfaces, DTOs, service logic, validation
+│   ├── ArabicDiraco.Infrastructure/     # EF Core, PostgreSQL, Redis, MinIO/S3, SignalR, Audio/Image
+│   └── ArabicDiraco.Api/                # REST Controllers, Background Workers, Middleware, Program.cs
 ├── tests/
-│   ├── W1.UnitTests/          # Isolated unit tests (Storage, Limits, Moderation, Queue, Scaling)
-│   └── W1.IntegrationTests/   # End-to-end integration tests with WebApplicationFactory
+│   ├── ArabicDiraco.UnitTests/          # Isolated unit tests (Storage, Limits, Moderation, Queue, Scaling)
+│   └── ArabicDiraco.IntegrationTests/   # End-to-end integration tests with WebApplicationFactory
 ├── Dockerfile                 # Multi-stage production container build
 ├── docker-compose.yml         # API + PostgreSQL 16 + Redis 7 + MinIO S3 orchestration
 ├── .env.example               # Complete environment variable template
@@ -1106,7 +1106,7 @@ W1/
 
 ## 14. Step 5 — Production Media Delivery & Scaling
 
-Step 5 upgrades W1.com to a **production-grade media delivery platform**.
+Step 5 upgrades Arabic Diraco to a **production-grade media delivery platform**.
 
 ### New Step 5 API Endpoints
 
@@ -1211,8 +1211,8 @@ curl http://localhost:5000/health/ready
 
 Add to `.env` / `.env.example`:
 ```env
-CDN_BASE_URL=https://cdn.w1.com
-STORAGE_PUBLIC_BASE_URL=https://storage.w1.com
+CDN_BASE_URL=https://cdn.diraco.com
+STORAGE_PUBLIC_BASE_URL=https://storage.diraco.com
 FFMPEG_PATH=/usr/bin/ffmpeg
 UPLOADS__REQUIREKNOWNSIGNATURES=true
 STORAGE__QUOTAS__CREATORGB=50
@@ -1223,16 +1223,16 @@ STORAGE__QUOTAS__USERGB=5
 
 ```bash
 # Run all 112 tests
-dotnet test W1.slnx
+dotnet test ArabicDiraco.slnx
 
 # Run unit tests only (53 tests — includes 26 new Step 5 tests)
-dotnet test tests/W1.UnitTests/W1.UnitTests.csproj
+dotnet test tests/ArabicDiraco.UnitTests/ArabicDiraco.UnitTests.csproj
 
 # Run integration tests only (59 tests — includes 26 new Step 5 tests)
-dotnet test tests/W1.IntegrationTests/W1.IntegrationTests.csproj
+dotnet test tests/ArabicDiraco.IntegrationTests/ArabicDiraco.IntegrationTests.csproj
 ```
 
 ---
 
 ## 📄 License
-Proprietary — W1 Foundation. All rights reserved.
+Proprietary — Arabic Diraco. All rights reserved.

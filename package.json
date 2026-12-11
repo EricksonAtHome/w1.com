@@ -1,6 +1,6 @@
 {
-  "name": "w1-platform",
+  "name": "arabicdiraco-platform",
   "private": true,
   "version": "1.0.0",
-  "description": "W1.com Platform monorepo root"
+  "description": "Arabic Diraco Platform monorepo root"
 }

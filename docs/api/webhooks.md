@@ -1,6 +1,6 @@
 # Webhook Architecture & Event Delivery
 
-W1 provides asynchronous HTTP callbacks for platform domain events.
+Arabic Diraco provides asynchronous HTTP callbacks for platform domain events.
 
 ## Supported Events
 - `article.published`, `article.updated`
@@ -27,9 +27,9 @@ W1 provides asynchronous HTTP callbacks for platform domain events.
 ```
 
 ## Security: HMAC Signature Verification
-Every webhook request includes an `X-W1-Signature` header:
+Every webhook request includes an `X-ArabicDiraco-Signature` header:
 ```http
-X-W1-Signature: t=1789238400,v1=5d41402abc4b2a76b9719d911017c592efc360814
+X-ArabicDiraco-Signature: t=1789238400,v1=5d41402abc4b2a76b9719d911017c592efc360814
 ```
 To verify the payload authenticity in Node.js / TypeScript:
 ```typescript
@@ -57,4 +57,4 @@ Failed deliveries are automatically retried up to 5 times using exponential back
 - Permanent 4xx errors (400, 401, 403, 404, 422) are not retried.
 
 ## SSRF Defense
-W1 strictly rejects webhooks destined to internal, loopback, or cloud-metadata IP ranges (`127.0.0.0/8`, `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `169.254.169.254`).
+Arabic Diraco strictly rejects webhooks destined to internal, loopback, or cloud-metadata IP ranges (`127.0.0.0/8`, `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `169.254.169.254`).

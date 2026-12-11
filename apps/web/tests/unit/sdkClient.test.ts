@@ -1,10 +1,10 @@
 import { describe, it, expect, vi } from 'vitest';
-import { W1Client, W1ApiError } from '@w1/sdk';
+import { ArabicDiracoClient, ArabicDiracoApiError } from '@arabicdiraco/sdk';
 
-describe('W1Client SDK', () => {
+describe('ArabicDiracoClient SDK', () => {
   it('instantiates with custom baseUrl and token', () => {
-    const client = new W1Client({
-      baseUrl: 'https://api.w1.com',
+    const client = new ArabicDiracoClient({
+      baseUrl: 'https://api.diraco.com',
       accessToken: 'test-token'
     });
     expect(client).toBeDefined();
@@ -14,11 +14,11 @@ describe('W1Client SDK', () => {
     const mockFetch = vi.fn().mockResolvedValue({
       ok: true,
       status: 200,
-      json: async () => ({ id: 'usr-1', email: 'user@w1.com' })
+      json: async () => ({ id: 'usr-1', email: 'user@diraco.com' })
     });
 
-    const client = new W1Client({
-      baseUrl: 'https://api.w1.com',
+    const client = new ArabicDiracoClient({
+      baseUrl: 'https://api.diraco.com',
       accessToken: 'bearer-abc',
       customFetch: mockFetch as any
     });
@@ -26,7 +26,7 @@ describe('W1Client SDK', () => {
     const user = await client.getMe();
     expect(user.id).toBe('usr-1');
     expect(mockFetch).toHaveBeenCalledWith(
-      'https://api.w1.com/api/v1/users/me',
+      'https://api.diraco.com/api/v1/users/me',
       expect.objectContaining({
         headers: expect.objectContaining({
           Authorization: 'Bearer bearer-abc'
@@ -35,7 +35,7 @@ describe('W1Client SDK', () => {
     );
   });
 
-  it('throws typed W1ApiError on HTTP error status', async () => {
+  it('throws typed ArabicDiracoApiError on HTTP error status', async () => {
     const mockFetch = vi.fn().mockResolvedValue({
       ok: false,
       status: 404,
@@ -46,17 +46,17 @@ describe('W1Client SDK', () => {
       })
     });
 
-    const client = new W1Client({
-      baseUrl: 'https://api.w1.com',
+    const client = new ArabicDiracoClient({
+      baseUrl: 'https://api.diraco.com',
       customFetch: mockFetch as any
     });
 
-    await expect(client.getArticleBySlugOrId('unknown-slug')).rejects.toThrow(W1ApiError);
+    await expect(client.getArticleBySlugOrId('unknown-slug')).rejects.toThrow(ArabicDiracoApiError);
 
     try {
       await client.getArticleBySlugOrId('unknown-slug');
     } catch (err: any) {
-      expect(err).toBeInstanceOf(W1ApiError);
+      expect(err).toBeInstanceOf(ArabicDiracoApiError);
       expect(err.statusCode).toBe(404);
       expect(err.code).toBe('ARTICLE_NOT_FOUND');
       expect(err.requestId).toBe('req-123');
@@ -71,8 +71,8 @@ describe('W1Client SDK', () => {
       json: async () => ({ success: true })
     });
 
-    const client = new W1Client({
-      baseUrl: 'https://api.w1.com',
+    const client = new ArabicDiracoClient({
+      baseUrl: 'https://api.diraco.com',
       customFetch: mockFetch as any
     });
 
@@ -80,7 +80,7 @@ describe('W1Client SDK', () => {
     await client.getMe();
 
     expect(mockFetch).toHaveBeenCalledWith(
-      'https://api.w1.com/api/v1/users/me',
+      'https://api.diraco.com/api/v1/users/me',
       expect.objectContaining({
         headers: expect.objectContaining({
           Authorization: 'Bearer new-token-999'

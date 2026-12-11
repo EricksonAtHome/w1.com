@@ -1,6 +1,6 @@
 # API Error Reference
 
-W1 returns uniform, machine-readable JSON error payloads:
+Arabic Diraco returns uniform, machine-readable JSON error payloads:
 
 ```json
 {

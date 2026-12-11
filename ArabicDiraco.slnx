@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ArabicDiraco.Api/ArabicDiraco.Api.csproj" />
+    <Project Path="src/ArabicDiraco.Application/ArabicDiraco.Application.csproj" />
+    <Project Path="src/ArabicDiraco.Domain/ArabicDiraco.Domain.csproj" />
+    <Project Path="src/ArabicDiraco.Infrastructure/ArabicDiraco.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ArabicDiraco.IntegrationTests/ArabicDiraco.IntegrationTests.csproj" />
+    <Project Path="tests/ArabicDiraco.UnitTests/ArabicDiraco.UnitTests.csproj" />
+  </Folder>
+</Solution>

@@ -5,7 +5,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
   const genre = url.searchParams.get('genre') || undefined;
   const query = url.searchParams.get('q') || undefined;
 
-  const tracksRes = await locals.w1.getAudioTracks({
+  const tracksRes = await locals.arabicdiraco.getAudioTracks({
     page,
     pageSize: 20,
     genre,

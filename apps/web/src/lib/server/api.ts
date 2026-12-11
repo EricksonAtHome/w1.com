@@ -1,12 +1,12 @@
 import { error, type RequestEvent } from '@sveltejs/kit';
-import { W1Client, W1ApiError } from '@w1/sdk';
+import { ArabicDiracoClient, ArabicDiracoApiError } from '@arabicdiraco/sdk';
 
-export function getApiClient(event: RequestEvent): W1Client {
-  return event.locals.w1;
+export function getApiClient(event: RequestEvent): ArabicDiracoClient {
+  return event.locals.arabicdiraco;
 }
 
 export function handleApiError(err: unknown): never {
-  if (err instanceof W1ApiError) {
+  if (err instanceof ArabicDiracoApiError) {
     throw error(err.statusCode, {
       message: err.payload.message || 'API request failed',
       code: err.payload.code || 'API_ERROR',

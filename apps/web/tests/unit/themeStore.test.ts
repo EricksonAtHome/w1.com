@@ -10,12 +10,12 @@ describe('themeStore', () => {
   it('updates and persists theme on set', () => {
     themeStore.set('dark');
     expect(get(themeStore)).toBe('dark');
-    expect(localStorage.getItem('w1_theme')).toBe('dark');
+    expect(localStorage.getItem('arabicdiraco_theme')).toBe('dark');
     expect(document.documentElement.classList.contains('dark')).toBe(true);
 
     themeStore.set('light');
     expect(get(themeStore)).toBe('light');
-    expect(localStorage.getItem('w1_theme')).toBe('light');
+    expect(localStorage.getItem('arabicdiraco_theme')).toBe('light');
     expect(document.documentElement.classList.contains('dark')).toBe(false);
   });
 

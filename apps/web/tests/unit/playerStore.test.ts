@@ -10,8 +10,8 @@ import {
 const sampleTrack1: PlayableTrack = {
   id: 'track-1',
   title: 'Morning Intelligence Briefing',
-  creator: 'W1 Global News',
-  streamUrl: 'https://cdn.w1.com/audio/track1.mp3',
+  creator: 'Arabic Diraco Global News',
+  streamUrl: 'https://cdn.diraco.com/audio/track1.mp3',
   type: 'podcast',
   durationSeconds: 300
 };
@@ -19,8 +19,8 @@ const sampleTrack1: PlayableTrack = {
 const sampleTrack2: PlayableTrack = {
   id: 'track-2',
   title: 'Tech Horizon: AI Frontiers',
-  creator: 'W1 Tech Lab',
-  streamUrl: 'https://cdn.w1.com/audio/track2.mp3',
+  creator: 'Arabic Diraco Tech Lab',
+  streamUrl: 'https://cdn.diraco.com/audio/track2.mp3',
   type: 'audio',
   durationSeconds: 240
 };

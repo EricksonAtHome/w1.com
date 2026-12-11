@@ -1,21 +1,28 @@
 import type { PageServerLoad } from './$types';
+import { getFeedNews, mixedPage } from '$lib/server/news/rss';
 
 export const load: PageServerLoad = async ({ locals, url }) => {
-  const page = parseInt(url.searchParams.get('page') || '1', 10);
+  const page = Math.max(1, parseInt(url.searchParams.get('page') || '1', 10) || 1);
   const tag = url.searchParams.get('tag') || undefined;
+  const query = url.searchParams.get('q')?.trim() || undefined;
+  const pageSize = 12;
+
+  // outside stories join the mix, except when filtering by one of our tags
+  const feed = tag ? [] : await getFeedNews({ query });
 
   const [articlesRes, featured, breaking] = await Promise.all([
-    locals.w1.getNews({ page, pageSize: 12, tag }).catch(() => ({ items: [], totalCount: 0, page: 1, pageSize: 12 })),
-    locals.w1.getFeaturedNews().catch(() => []),
-    locals.w1.getBreakingNews(5).catch(() => [])
+    mixedPage((count) => locals.arabicdiraco.getNews({ page: 1, pageSize: count, tag, query }), feed, page, pageSize),
+    locals.arabicdiraco.getFeaturedNews().catch(() => []),
+    locals.arabicdiraco.getBreakingNews(5).catch(() => [])
   ]);
 
   return {
     articles: articlesRes.items,
     totalCount: articlesRes.totalCount,
     currentPage: page,
-    pageSize: 12,
+    pageSize,
     selectedTag: tag,
+    query: query ?? '',
     featured,
     breaking
   };

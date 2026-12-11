@@ -40,8 +40,9 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
+    font-family: var(--ad-heading-font);
     font-weight: 600;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-md);
     transition: all 0.15s ease;
     white-space: nowrap;
     user-select: none;
@@ -65,9 +66,10 @@
   }
 
   .btn-lg {
+    min-height: 3rem;
     padding: 0.75rem 1.5rem;
     font-size: 1rem;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-md);
   }
 
   .btn-full {
@@ -85,18 +87,19 @@
   }
 
   .btn-secondary {
-    background-color: var(--bg-tertiary);
-    color: var(--text-primary);
+    background-color: #ffffff;
+    color: var(--ad-navy);
+    border: 1px solid var(--ad-input-line);
   }
 
   .btn-secondary:hover:not(:disabled) {
-    background-color: var(--border-color);
+    background-color: var(--ad-band);
   }
 
   .btn-outline {
     background-color: transparent;
     color: var(--text-primary);
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--ad-input-line);
   }
 
   .btn-outline:hover:not(:disabled) {

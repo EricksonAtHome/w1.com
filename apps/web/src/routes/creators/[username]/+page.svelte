@@ -14,82 +14,86 @@
     'alternateName': creator.username,
     'description': creator.bio,
     'image': creator.avatarUrl,
-    'url': `https://w1.com/creators/${creator.username}`,
+    'url': `https://diraco.com/creators/${creator.username}`,
     'sameAs': creator.websiteUrl ? [creator.websiteUrl] : []
   };
 </script>
 
 <SeoHead
-  title="{creator.displayName} (@{creator.username}) — W1 Creator"
-  description={creator.bio || `Explore stories and media published by ${creator.displayName} on W1.`}
+  title="{creator.displayName} (@{creator.username}) — Arabic Diraco Creator"
+  description={creator.bio || `Explore stories and media published by ${creator.displayName} on Arabic Diraco.`}
   image={creator.avatarUrl}
   type="profile"
   {schema}
 />
 
-<div class="container creator-profile-page">
-  <!-- Profile Banner -->
-  <header class="profile-header">
-    <div class="header-main">
-      <div class="avatar-large">
-        {#if creator.avatarUrl}
-          <img src={creator.avatarUrl} alt={creator.displayName} class="avatar-img" />
-        {:else}
-          <div class="avatar-fallback">{creator.displayName[0]}</div>
-        {/if}
-      </div>
-
-      <div class="profile-details">
-        <div class="name-badge-row">
-          <h1 class="creator-name">{creator.displayName}</h1>
-          {#if creator.isVerified}
-            <svg class="verified-icon" width="22" height="22" viewBox="0 0 24 24" fill="var(--accent)" aria-label="Verified Creator">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-            </svg>
+<div class="ad-band ad-band--detail">
+  <div class="ad-band-inner">
+    <a href="/creators" class="ad-back">Back to Creators</a>
+    <header class="profile-header">
+      <div class="header-main">
+        <div class="avatar-large">
+          {#if creator.avatarUrl}
+            <img src={creator.avatarUrl} alt={creator.displayName} class="avatar-img" />
+          {:else}
+            <div class="avatar-fallback">{creator.displayName[0]}</div>
           {/if}
         </div>
 
-        <span class="handle">@{creator.username}</span>
-
-        {#if creator.bio}
-          <p class="bio-text">{creator.bio}</p>
-        {/if}
-
-        <div class="stats-row">
-          <span class="stat-item">
-            <strong>{creator.followerCount || 0}</strong> followers
-          </span>
-          {#if creator.websiteUrl}
-            <a href={creator.websiteUrl} target="_blank" rel="noopener noreferrer" class="website-link">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"/>
-                <line x1="2" y1="12" x2="22" y2="12"/>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        <div class="profile-details">
+          <div class="name-badge-row">
+            <h1 class="creator-name">{creator.displayName}</h1>
+            {#if creator.isVerified}
+              <svg class="verified-icon" width="22" height="22" viewBox="0 0 24 24" fill="var(--accent)" aria-label="Verified Creator">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
               </svg>
-              <span>{creator.websiteUrl.replace(/^https?:\/\//, '')}</span>
-            </a>
-          {/if}
-        </div>
+            {/if}
+          </div>
 
-        <div class="actions-row">
-          <FollowButton
-            creatorId={creator.id}
-          />
-          <ShareButton
-            title="{creator.displayName} on W1"
-            url="https://w1.com/creators/{creator.username}"
-          />
+          <span class="handle">@{creator.username}</span>
+
+          {#if creator.bio}
+            <p class="bio-text">{creator.bio}</p>
+          {/if}
+
+          <div class="stats-row">
+            <span class="stat-item">
+              <strong>{creator.followerCount || 0}</strong> followers
+            </span>
+            {#if creator.websiteUrl}
+              <a href={creator.websiteUrl} target="_blank" rel="noopener noreferrer" class="website-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="2" y1="12" x2="22" y2="12"/>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+                <span>{creator.websiteUrl.replace(/^https?:\/\//, '')}</span>
+              </a>
+            {/if}
+          </div>
+
+          <div class="actions-row">
+            <FollowButton
+              creatorId={creator.id}
+            />
+            <ShareButton
+              title="{creator.displayName} on Arabic Diraco"
+              url="https://diraco.com/creators/{creator.username}"
+            />
+          </div>
         </div>
       </div>
-    </div>
-  </header>
+    </header>
+  </div>
+</div>
 
+<div class="container creator-profile-page">
   <!-- Published Work -->
   <section class="publications-section" aria-labelledby="publications-heading">
     <h2 id="publications-heading" class="section-title">Published Stories</h2>
 
     {#if data.articles && data.articles.length > 0}
-      <div class="articles-grid">
+      <div class="articles-grid ad-swipe">
         {#each data.articles as article}
           <ArticleCard {article} />
         {/each}

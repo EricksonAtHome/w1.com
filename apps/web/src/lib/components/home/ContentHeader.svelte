@@ -23,10 +23,12 @@
   }
 
   .content-kicker {
-    margin: 0 0 0.4rem;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    color: var(--text-muted);
+    margin: 0 0 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ad-muted);
   }
 
   .content-head-row {
@@ -39,23 +41,22 @@
   .content-title {
     margin: 0;
     flex: 1;
-    font-family: var(--font-serif);
-    font-size: clamp(1.7rem, 3.2vw, 2.4rem);
-    font-weight: 500;
-    letter-spacing: -0.03em;
-    line-height: 1.12;
-    color: var(--ink);
+    font-family: var(--ad-heading-font);
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ad-navy);
   }
 
   .content-view-all {
     flex-shrink: 0;
     font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--text-muted);
+    font-weight: 600;
+    color: var(--ad-palm);
     white-space: nowrap;
   }
 
   .content-view-all:hover {
-    color: var(--navy);
+    text-decoration: underline;
   }
 </style>

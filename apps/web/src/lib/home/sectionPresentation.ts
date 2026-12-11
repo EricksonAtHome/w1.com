@@ -1,4 +1,4 @@
-import type { HomeFeedSection, UnifiedContentItem } from '@w1/sdk';
+import type { HomeFeedSection, UnifiedContentItem } from '@arabicdiraco/sdk';
 
 export type SectionLayout = 'editorial' | 'rail' | 'list' | 'radio';
 

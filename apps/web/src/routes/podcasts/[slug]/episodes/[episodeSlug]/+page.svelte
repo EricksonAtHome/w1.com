@@ -4,13 +4,16 @@
   import SaveButton from '$components/social/SaveButton.svelte';
   import ShareButton from '$components/social/ShareButton.svelte';
   import CommentSection from '$components/social/CommentSection.svelte';
-  import { playbackController, playerStore } from '$lib/stores/player';
+  import CoverArt from '$components/audio/CoverArt.svelte';
+  import PlayerPanel from '$components/audio/PlayerPanel.svelte';
+  import { playbackController, playerStore, type PlayableTrack } from '$lib/stores/player';
+  import type { PodcastEpisode } from '@arabicdiraco/sdk';
 
   export let data;
 
   $: episode = data.episode;
   $: podcast = data.podcast;
-  $: isPlaying = $playerStore.isPlaying && $playerStore.currentTrack?.id === episode.id;
+  $: host = episode.hosts || podcast.authorName || podcast.creator?.displayName || 'Arabic Diraco';
 
   let activeTab: 'notes' | 'transcript' = 'notes';
 
@@ -24,38 +27,43 @@
     'partOfSeries': {
       '@type': 'PodcastSeries',
       'name': podcast.title,
-      'url': `https://w1.com/podcasts/${podcast.slug}`
+      'url': `https://diraco.com/podcasts/${podcast.slug}`
     }
   };
 
-  function formatDuration(seconds: number): string {
-    if (!seconds) return '0:00';
-    const m = Math.floor(seconds / 60);
-    const s = Math.floor(seconds % 60);
-    return `${m}:${s.toString().padStart(2, '0')}`;
+  function toTrack(e: PodcastEpisode): PlayableTrack {
+    return {
+      id: e.id,
+      title: e.title,
+      creator: podcast.title,
+      artworkUrl: e.coverImageUrl || podcast.coverImageUrl,
+      streamUrl: e.audioStreamUrl || `/api/v1/episodes/${e.id}/audio`,
+      type: 'podcast',
+      durationSeconds: e.durationSeconds || 0,
+      episodeNumber: e.episodeNumber,
+      podcastSlug: podcast.slug
+    };
   }
 
-  function handlePlay() {
-    if (isPlaying) {
-      playbackController.togglePlay();
-    } else {
-      playbackController.playTrack({
-        id: episode.id,
-        title: episode.title,
-        creator: podcast.title,
-        artworkUrl: episode.coverImageUrl || podcast.coverImageUrl,
-        streamUrl: episode.audioStreamUrl || `/api/v1/episodes/${episode.id}/audio`,
-        type: 'podcast',
-        durationSeconds: episode.durationSeconds || 0,
-        episodeNumber: episode.episodeNumber,
-        podcastSlug: podcast.slug
-      });
-    }
+  $: more = (data.more ?? []) as PodcastEpisode[];
+  $: queue = [toTrack(episode), ...more.map(toTrack)];
+
+  function playOther(ep: PodcastEpisode) {
+    if ($playerStore.currentTrack?.id === ep.id) return playbackController.togglePlay();
+    playbackController.playTrack(toTrack(ep), queue);
   }
+
+  function minutes(seconds: number): string {
+    return `${Math.max(1, Math.round((seconds || 0) / 60))} min`;
+  }
+
+  $: dateText = episode.publishedAtUtc
+    ? new Date(episode.publishedAtUtc).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+    : '';
 </script>
 
 <SeoHead
-  title="{episode.title} — {podcast.title} | W1"
+  title="{episode.title} — {podcast.title} | Arabic Diraco"
   description={episode.description || episode.title}
   image={episode.coverImageUrl || podcast.coverImageUrl}
   type="article"
@@ -63,304 +71,131 @@
   {schema}
 />
 
-<div class="container episode-page">
-  <!-- Breadcrumbs -->
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <a href="/">Home</a>
-    <span class="sep">/</span>
-    <a href="/podcasts">Podcasts</a>
-    <span class="sep">/</span>
-    <a href="/podcasts/{podcast.slug}">{podcast.title}</a>
-  </nav>
+<div class="au-page">
+  <a href="/podcasts/{podcast.slug}" class="ad-back">Back to {podcast.title}</a>
 
-  <!-- Hero Player Banner -->
-  <header class="episode-hero">
-    <div class="episode-art-box">
-      <img
-        src={episode.coverImageUrl || podcast.coverImageUrl || '/favicon.svg'}
-        alt={episode.title}
-        class="episode-art"
-      />
-    </div>
-
-    <div class="hero-details">
-      <div class="podcast-tag">
-        <a href="/podcasts/{podcast.slug}">{podcast.title}</a>
-        {#if episode.episodeNumber}
-          <span>• Episode {episode.episodeNumber}</span>
-        {/if}
-      </div>
-
-      <h1 class="episode-title">{episode.title}</h1>
-
-      <div class="episode-stats">
-        <time datetime={episode.publishedAtUtc}>
-          {new Date(episode.publishedAtUtc).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
-        </time>
-        <span>•</span>
-        <span>{formatDuration(episode.durationSeconds)} duration</span>
-      </div>
-
-      <div class="hero-action-row">
-        <button
-          type="button"
-          class="hero-play-btn"
-          on:click={handlePlay}
-          aria-label={isPlaying ? 'Pause episode' : 'Play episode'}
-        >
-          {#if isPlaying}
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-              <rect x="6" y="4" width="4" height="16" />
-              <rect x="14" y="4" width="4" height="16" />
-            </svg>
-            <span>Pause Episode</span>
-          {:else}
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-              <polygon points="5 3 19 12 5 21 5 3" />
-            </svg>
-            <span>Play Episode</span>
-          {/if}
-        </button>
-
-        <div class="social-actions">
-          <LikeButton
-            contentId={episode.id}
-            contentType="PodcastEpisode"
-            count={episode.likeCount || 0}
-            isLiked={episode.isLiked || false}
-          />
-          <SaveButton
-            contentId={episode.id}
-            contentType="PodcastEpisode"
-            isSaved={episode.isSaved || false}
-          />
-          <ShareButton
-            title={episode.title}
-            url="https://w1.com/podcasts/{podcast.slug}/episodes/{episode.slug || episode.id}"
-          />
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Navigation Tabs: Show Notes vs Transcript -->
-  <div class="tabs-nav" role="tablist">
-    <button
-      type="button"
-      role="tab"
-      aria-selected={activeTab === 'notes'}
-      class="tab-btn"
-      class:active={activeTab === 'notes'}
-      on:click={() => (activeTab = 'notes')}
+  <div class="player-wrap">
+    <PlayerPanel
+      track={toTrack(episode)}
+      {queue}
+      image={episode.coverImageUrl || podcast.coverImageUrl}
+      kicker="{podcast.title}{episode.episodeNumber ? ` · Episode ${episode.episodeNumber}` : ''}"
+      byline="By {host}{dateText ? ` · ${dateText}` : ''}"
     >
-      Episode Notes
-    </button>
-    {#if episode.transcript || episode.transcriptText}
-      <button
-        type="button"
-        role="tab"
-        aria-selected={activeTab === 'transcript'}
-        class="tab-btn"
-        class:active={activeTab === 'transcript'}
-        on:click={() => (activeTab = 'transcript')}
-      >
-        Transcript
-      </button>
-    {/if}
+      <svelte:fragment slot="actions">
+        <LikeButton contentId={episode.id} contentType="PodcastEpisode" count={episode.likeCount || 0} isLiked={episode.isLiked || false} />
+        <SaveButton contentId={episode.id} contentType="PodcastEpisode" isSaved={episode.isSaved || false} />
+        <ShareButton title={episode.title} url="https://diraco.com/podcasts/{podcast.slug}/episodes/{episode.slug || episode.id}" />
+      </svelte:fragment>
+    </PlayerPanel>
   </div>
 
-  <!-- Tab Content -->
-  <div class="tab-pane">
-    {#if activeTab === 'notes'}
-      <div class="notes-content">
-        {#if episode.description}
-          <p class="notes-text">{episode.description}</p>
-        {:else}
-          <p class="empty-text">No show notes provided for this episode.</p>
+  <div class="ep-body">
+    <div class="ep-main">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected={activeTab === 'notes'} class:active={activeTab === 'notes'} on:click={() => (activeTab = 'notes')}>Episode notes</button>
+        {#if episode.transcript || episode.transcriptText}
+          <button type="button" role="tab" aria-selected={activeTab === 'transcript'} class:active={activeTab === 'transcript'} on:click={() => (activeTab = 'transcript')}>Transcript</button>
         {/if}
       </div>
-    {:else}
-      <div class="transcript-content">
-        <p class="transcript-text">{episode.transcript || episode.transcriptText}</p>
+
+      <div class="tab-pane">
+        {#if activeTab === 'notes'}
+          <p class="text">{episode.description || 'No show notes provided for this episode.'}</p>
+        {:else}
+          <p class="text">{episode.transcript || episode.transcriptText}</p>
+        {/if}
       </div>
+
+      <CommentSection contentId={episode.id} contentType="PodcastEpisode" comments={data.comments} />
+    </div>
+
+    {#if more.length}
+      <aside aria-labelledby="next-h">
+        <div class="au-section-head">
+          <h2 class="au-section-title" id="next-h">Up next</h2>
+          <a class="au-see-all" href="/podcasts/{podcast.slug}">See all</a>
+        </div>
+        <ul class="au-list one">
+          {#each more as ep}
+            {@const on = $playerStore.isPlaying && $playerStore.currentTrack?.id === ep.id}
+            <li class="au-row">
+              <div class="au-row-art"><CoverArt title={ep.title} image={ep.coverImageUrl || podcast.coverImageUrl} /></div>
+              <div class="au-row-main">
+                <h3 class="au-row-title"><a href="/podcasts/{podcast.slug}/episodes/{ep.slug || ep.id}">{ep.title}</a></h3>
+                <p class="au-meta">{#if ep.episodeNumber}<span>Ep. {ep.episodeNumber}</span><span class="sep"></span>{/if}<span>{minutes(ep.durationSeconds)}</span></p>
+              </div>
+              <button type="button" class="au-round sm" class:ghost={!on} on:click={() => playOther(ep)} aria-label={on ? `Pause ${ep.title}` : `Play ${ep.title}`}>
+                {#if on}
+                  <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="3.8" height="14" rx="1" /><rect x="13.7" y="5" width="3.8" height="14" rx="1" /></svg>
+                {:else}
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                {/if}
+              </button>
+            </li>
+          {/each}
+        </ul>
+      </aside>
     {/if}
   </div>
-
-  <!-- Comments -->
-  <CommentSection
-    contentId={episode.id}
-    contentType="PodcastEpisode"
-    comments={data.comments}
-  />
 </div>
 
 <style>
-  .episode-page {
-    max-width: 860px;
-    padding-top: 1.5rem;
-    padding-bottom: 5rem;
+  .player-wrap {
+    margin-top: 1rem;
   }
 
-  .breadcrumbs {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.8125rem;
-    color: var(--text-muted);
-    margin-bottom: 1.5rem;
+  .ep-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    gap: 3rem;
+    margin-top: 3rem;
   }
 
-  .breadcrumbs a:hover {
-    color: var(--accent);
-  }
-
-  .sep {
-    color: var(--border-color);
-  }
-
-  .episode-hero {
-    display: flex;
-    flex-direction: column;
-    gap: 1.75rem;
-    margin-bottom: 2.5rem;
-    padding: 2rem;
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-xl);
-  }
-
-  @media (min-width: 640px) {
-    .episode-hero {
-      flex-direction: row;
-      align-items: center;
-      gap: 2.25rem;
-    }
-  }
-
-  .episode-art-box {
-    width: 180px;
-    height: 180px;
-    flex-shrink: 0;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    background: var(--bg-secondary);
-  }
-
-  .episode-art {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .hero-details {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    flex: 1;
-  }
-
-  .podcast-tag {
-    font-size: 0.8125rem;
-    font-weight: 700;
-    color: var(--accent);
-    display: flex;
-    gap: 0.4rem;
-  }
-
-  .podcast-tag a:hover {
-    text-decoration: underline;
-  }
-
-  .episode-title {
-    font-size: 1.75rem;
-    font-weight: 800;
-    line-height: 1.25;
-    color: var(--text-primary);
-  }
-
-  .episode-stats {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.8125rem;
-    color: var(--text-muted);
-  }
-
-  .hero-action-row {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 0.75rem;
-  }
-
-  .hero-play-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.75rem 1.75rem;
-    background: var(--accent);
-    color: #FFFFFF;
-    font-weight: 700;
-    font-size: 1rem;
-    border-radius: var(--radius-full);
-    transition: transform 0.15s ease, background 0.15s ease;
-  }
-
-  .hero-play-btn:hover {
-    transform: scale(1.02);
-    background: var(--accent-hover);
-  }
-
-  .social-actions {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  /* Tabs */
-  .tabs-nav {
+  .tabs {
     display: flex;
     gap: 1.5rem;
-    border-bottom: 2px solid var(--border-color);
-    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--ad-line);
   }
 
-  .tab-btn {
-    padding: 0.75rem 0.25rem;
+  .tabs button {
+    padding: 0 0 0.75rem;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
+    font-family: var(--ad-heading-font);
     font-size: 1rem;
     font-weight: 700;
-    color: var(--text-secondary);
-    border-bottom: 2px solid transparent;
-    margin-bottom: -2px;
-    transition: all 0.15s ease;
+    color: var(--ad-muted);
+    cursor: pointer;
   }
 
-  .tab-btn:hover {
-    color: var(--text-primary);
-  }
-
-  .tab-btn.active {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
+  .tabs button.active {
+    color: var(--ad-navy);
+    border-bottom-color: var(--ad-palm);
   }
 
   .tab-pane {
-    margin-bottom: 4rem;
+    padding: 1.25rem 0 2rem;
   }
 
-  .notes-content, .transcript-content {
-    font-size: 1.0625rem;
-    line-height: 1.75;
-    color: var(--text-primary);
-  }
-
-  .notes-text, .transcript-text {
+  .text {
+    margin: 0;
     white-space: pre-line;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--ad-text);
   }
 
-  .empty-text {
-    color: var(--text-muted);
-    font-style: italic;
+  .au-list.one {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (max-width: 900px) {
+    .ep-body {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+      margin-top: 2rem;
+    }
   }
 </style>

@@ -9,20 +9,20 @@
 ## 2. Diagnostics
 1. **Check Payment Webhook Health**:
    ```bash
-   kubectl logs -l app=w1-api --tail=100 | grep "StripeWebhook"
+   kubectl logs -l app=arabicdiraco-api --tail=100 | grep "StripeWebhook"
    ```
 2. **Verify Stripe Status**:
    - Inspect status.stripe.com and Stripe Dashboard Webhooks panel for failed deliveries.
 3. **Verify Reconciliation Job**:
    - Check logs of `ReconciliationService` for subscription discrepancies:
      ```bash
-     kubectl logs -l app=w1-api --tail=100 | grep "Reconciliation"
+     kubectl logs -l app=arabicdiraco-api --tail=100 | grep "Reconciliation"
      ```
 
 ## 3. Mitigation & Recovery
 1. **Webhook Replay**:
    - From Stripe Dashboard -> Webhooks -> Select failed events -> Click "Resend".
-   - All webhook processors in W1 are strictly **idempotent** and safe for replay.
+   - All webhook processors in Arabic Diraco are strictly **idempotent** and safe for replay.
 2. **Re-run Subscription Reconciliation**:
    - The scheduled reconciliation job will automatically detect active Stripe subscriptions without local active records and reconcile them safely.
 3. **Ledger Consistency Verification**:

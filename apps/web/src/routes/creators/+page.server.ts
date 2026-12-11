@@ -4,7 +4,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
   const page = parseInt(url.searchParams.get('page') || '1', 10);
   const query = url.searchParams.get('q') || undefined;
 
-  const creatorsRes = await locals.w1.getCreators({
+  const creatorsRes = await locals.arabicdiraco.getCreators({
     page,
     pageSize: 24,
     query

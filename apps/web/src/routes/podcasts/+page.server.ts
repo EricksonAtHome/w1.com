@@ -5,7 +5,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
   const category = url.searchParams.get('category') || undefined;
   const query = url.searchParams.get('q') || undefined;
 
-  const podcastsRes = await locals.w1.getPodcasts({
+  const podcastsRes = await locals.arabicdiraco.getPodcasts({
     page,
     pageSize: 18,
     category,

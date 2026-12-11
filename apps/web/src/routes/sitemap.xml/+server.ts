@@ -1,13 +1,13 @@
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ locals }) => {
-  const baseUrl = 'https://w1.com';
+  const baseUrl = 'https://diraco.com';
 
   const [articlesRes, podcastsRes, booksRes, stations] = await Promise.all([
-    locals.w1.getNews({ pageSize: 100 }).catch(() => ({ items: [] })),
-    locals.w1.getPodcasts({ pageSize: 50 }).catch(() => ({ items: [] })),
-    locals.w1.getBooks({ pageSize: 50 }).catch(() => ({ items: [] })),
-    locals.w1.getRadioStations().catch(() => [])
+    locals.arabicdiraco.getNews({ pageSize: 100 }).catch(() => ({ items: [] })),
+    locals.arabicdiraco.getPodcasts({ pageSize: 50 }).catch(() => ({ items: [] })),
+    locals.arabicdiraco.getBooks({ pageSize: 50 }).catch(() => ({ items: [] })),
+    locals.arabicdiraco.getRadioStations().catch(() => [])
   ]);
 
   const staticRoutes = [

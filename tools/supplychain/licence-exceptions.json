@@ -1,0 +1,11 @@
+{
+  "description": "Reviewed facts about packages whose metadata is incomplete, or that are only used at build time. Not a waiver of the licence policy: see tools/supplychain/README.md.",
+  "version": 1,
+  "exceptions": [
+    {
+      "package": "pkg:nuget/BCrypt.Net-Next",
+      "licence": "MIT",
+      "reason": "The NuGet metadata only links to the licence file; https://github.com/BcryptNet/bcrypt.net/blob/main/licence.txt is the MIT licence (checked 10 Dec 2026)."
+    }
+  ]
+}

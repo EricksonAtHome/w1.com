@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const client = useW1Client();
+const client = useArabicDiracoClient();
 const podcasts = ref<any[]>([]);
 const totalCount = ref(0);
 
@@ -33,7 +33,7 @@ onMounted(async () => {
         <tbody>
           <tr v-for="p in podcasts" :key="p.id">
             <td class="font-semibold">{{ p.title }}</td>
-            <td>{{ p.creator?.displayName || p.creator?.username || 'W1 Studios' }}</td>
+            <td>{{ p.creator?.displayName || p.creator?.username || 'Arabic Diraco Studios' }}</td>
             <td>{{ p.episodeCount ?? 0 }}</td>
             <td>{{ p.category || 'General' }}</td>
           </tr>

@@ -3,17 +3,24 @@ import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
   try {
-    const article = await locals.w1.getArticleBySlugOrId(params.slug);
+    const article = await locals.arabicdiraco.getArticleBySlugOrId(params.slug);
     if (!article) {
       throw error(404, { message: 'Article not found', code: 'NOT_FOUND' } as any);
     }
 
     const [comments, relatedRes] = await Promise.all([
-      locals.w1.getComments(article.id, 'Article').catch(() => []),
-      locals.w1.getNews({ category: article.category?.slug, pageSize: 4 }).catch(() => ({ items: [] }))
+      locals.arabicdiraco.getComments(article.id, 'Article').catch(() => []),
+      locals.arabicdiraco.getNews({ category: article.category?.slug, pageSize: 7 }).catch(() => ({ items: [] }))
     ]);
 
-    const relatedArticles = (relatedRes.items || []).filter(a => a.id !== article.id).slice(0, 3);
+    let relatedArticles = (relatedRes.items || []).filter(a => a.id !== article.id);
+    if (relatedArticles.length < 6) {
+      // thin section: top up with the latest stories from all sections
+      const latest = await locals.arabicdiraco.getNews({ pageSize: 8 }).catch(() => ({ items: [] }));
+      const seen = new Set([article.id, ...relatedArticles.map(a => a.id)]);
+      relatedArticles = [...relatedArticles, ...(latest.items || []).filter(a => !seen.has(a.id))];
+    }
+    relatedArticles = relatedArticles.slice(0, 6);
 
     return {
       article,

@@ -1,11 +1,11 @@
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig();
   const base = String(
-    process.env.INTERNAL_W1_API_URL
-    || process.env.W1_API_URL
-    || process.env.NUXT_W1_INTERNAL_API_URL
-    || config.w1InternalApiUrl
-    || config.public.w1ApiUrl
+    process.env.INTERNAL_ARABICDIRACO_API_URL
+    || process.env.ARABICDIRACO_API_URL
+    || process.env.NUXT_ARABICDIRACO_INTERNAL_API_URL
+    || config.arabicDiracoInternalApiUrl
+    || config.public.arabicDiracoApiUrl
     || 'http://localhost:5000'
   ).replace(/\/$/, '');
   const body = await readBody(event);

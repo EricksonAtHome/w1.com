@@ -1,21 +1,21 @@
-# W1.com CMS & Administration Platform (`admin.w1.com`)
+# ArabicDiraco CMS & Administration Platform (`admin.diraco.com`)
 
-Official editorial, operations, moderation, and control center for W1 built with **Nuxt 4**, **Vue 3**, **TypeScript**, and the **W1 TypeScript SDK** (`@w1/sdk`).
+Official editorial, operations, moderation, and control center for Arabic Diraco built with **Nuxt 4**, **Vue 3**, **TypeScript**, and the **Arabic Diraco TypeScript SDK** (`@arabicdiraco/sdk`).
 
 ## Architecture & Separation of Concerns
 
 ```
-                     W1 PLATFORM
+                     Arabic Diraco PLATFORM
                           │
          ┌────────────────┴────────────────┐
          │                                 │
      SvelteKit                          Nuxt 4
-      W1.com                         admin.w1.com
+      Arabic Diraco                         admin.diraco.com
     Public Web                         CMS/Admin
          │                                 │
          └────────────────┬────────────────┘
                           ▼
-                     W1 .NET API
+                     Arabic Diraco .NET API
                     CORE PLATFORM
                           │
             ┌─────────────┼─────────────┐
@@ -23,7 +23,7 @@ Official editorial, operations, moderation, and control center for W1 built with
        PostgreSQL       Redis      S3/R2/MinIO
 ```
 
-- **No Direct Database Access**: Nuxt communicates exclusively with the ASP.NET Core API via `@w1/sdk`.
+- **No Direct Database Access**: Nuxt communicates exclusively with the ASP.NET Core API via `@arabicdiraco/sdk`.
 - **Public vs. Internal Isolation**: SvelteKit (`apps/web`) serves public consumers; Nuxt 4 (`apps/admin`) serves authorized staff.
 - **Strict Role Authorization**: Backend verifies and enforces role claims (`SuperAdmin`, `Admin`, `Editor`, `Moderator`, etc.) on all mutations.
 
@@ -42,7 +42,7 @@ Accessible at: `http://localhost:3001`
 
 ### 3. Build for Production
 ```bash
-pnpm -C packages/w1-sdk-typescript run build
+pnpm -C packages/arabicdiraco-sdk-typescript run build
 pnpm -C apps/admin build
 ```
 

@@ -19,7 +19,7 @@ export interface NotificationEvent {
 
 function getBaseApiUrl(): string {
   if (typeof window !== 'undefined') {
-    return (window as any).__W1_API_URL__ || 'http://localhost:5000';
+    return (window as any).__ARABICDIRACO_API_URL__ || 'http://localhost:5000';
   }
   return 'http://localhost:5000';
 }

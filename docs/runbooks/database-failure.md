@@ -9,7 +9,7 @@
 ## 2. Immediate Triage & Diagnostics
 1. **Verify Database Health**:
    ```bash
-   pg_isready -h db.prod.internal -p 5432 -U w1_app
+   pg_isready -h db.prod.internal -p 5432 -U arabicdiraco_app
    ```
 2. **Check Active Connections and Blocking Locks**:
    ```sql
@@ -33,7 +33,7 @@
 2. **Automated Primary Failover**:
    - If primary node is unresponsive, trigger managed failover to the synchronous standby replica via Cloud Console / patroni:
      ```bash
-     patronictl -c /etc/patroni/w1.yml failover
+     patronictl -c /etc/patroni/arabicdiraco.yml failover
      ```
 3. **Restore from Point-in-Time Backup (PITR)**:
    - In the event of data corruption, initiate PITR restore to a dedicated recovery instance.

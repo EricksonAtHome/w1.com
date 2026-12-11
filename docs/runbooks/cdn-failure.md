@@ -9,7 +9,7 @@
 ## 2. Diagnostics
 1. **Test CDN Edge PoP**:
    ```bash
-   curl -I https://cdn.w1.com/media/test-track/index.m3u8
+   curl -I https://cdn.diraco.com/media/test-track/index.m3u8
    # Check headers: CF-Cache-Status, x-cache, Age
    ```
 2. **Verify Origin Storage & Signed URL Validity**:
@@ -24,7 +24,7 @@
    curl -X POST "https://api.cloudflare.com/client/v4/zones/{ZONE_ID}/purge_cache" \
         -H "Authorization: Bearer <CF_API_KEY>" \
         -H "Content-Type: application/json" \
-        -d '{"files":["https://cdn.w1.com/media/..."]}'
+        -d '{"files":["https://cdn.diraco.com/media/..."]}'
    ```
 2. **Bypass CDN / Direct Origin Failover**:
    - Update `Cdn__BaseUrl` to point to origin load balancer temporarily if CDN edge has global outage.

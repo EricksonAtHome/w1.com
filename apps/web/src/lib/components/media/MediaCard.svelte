@@ -206,7 +206,7 @@
     font-weight: 700;
     text-transform: uppercase;
     padding: 0.2rem 0.5rem;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-md);
     backdrop-filter: blur(4px);
   }
 

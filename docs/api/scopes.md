@@ -1,6 +1,6 @@
 # API Permission Scopes
 
-W1 enforces least-privilege scope authorization across all developer credentials.
+Arabic Diraco enforces least-privilege scope authorization across all developer credentials.
 
 | Scope | Category | Description |
 |---|---|---|

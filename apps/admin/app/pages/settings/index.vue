@@ -15,11 +15,11 @@ const config = useRuntimeConfig();
       <h2 class="card-title">Connected API Endpoint</h2>
       <div class="setting-item">
         <span class="setting-label">Public API URL:</span>
-        <span class="font-mono text-sm">{{ config.public?.w1ApiUrl || 'http://localhost:5000' }}</span>
+        <span class="font-mono text-sm">{{ config.public?.arabicDiracoApiUrl || 'http://localhost:5000' }}</span>
       </div>
       <div class="setting-item">
         <span class="setting-label">Internal API URL:</span>
-        <span class="font-mono text-sm">{{ config.w1InternalApiUrl || 'http://localhost:5000' }}</span>
+        <span class="font-mono text-sm">{{ config.arabicDiracoInternalApiUrl || 'http://localhost:5000' }}</span>
       </div>
     </div>
   </div>

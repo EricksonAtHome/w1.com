@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\ArabicDiraco.Domain\ArabicDiraco.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="11.11.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.2" />
+    <!-- JSON Schema (draft-07) validation of platform event payloads. MIT; see docs/autonomous/IMPLEMENTATION_REGISTER.md. -->
+    <PackageReference Include="NJsonSchema" Version="11.6.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The licence policy, shared with tools/supplychain (CI licence check). -->
+    <EmbeddedResource Include="Technology\licence-policy.json" LogicalName="ArabicDiraco.licence-policy.json" />
+    <!-- The platform event catalogue: every event type, version and payload schema. -->
+    <EmbeddedResource Include="Events\event-catalogue.json" LogicalName="ArabicDiraco.event-catalogue.json" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

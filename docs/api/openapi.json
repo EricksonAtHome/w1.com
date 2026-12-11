@@ -1,13 +1,13 @@
 {
   "openapi": "3.0.1",
   "info": {
-    "title": "W1.com Developer API",
+    "title": "Arabic Diraco Developer API",
     "version": "v1",
-    "description": "Enterprise developer and partner API ecosystem for W1.com media platform."
+    "description": "Enterprise developer and partner API ecosystem for Arabic Diraco media platform."
   },
   "servers": [
-    { "url": "https://api.w1.com", "description": "Production Server" },
-    { "url": "https://sandbox.api.w1.com", "description": "Sandbox Environment" }
+    { "url": "https://api.diraco.com", "description": "Production Server" },
+    { "url": "https://sandbox.api.diraco.com", "description": "Sandbox Environment" }
   ],
   "paths": {
     "/api/v1/news": { "get": { "summary": "List news articles" } },

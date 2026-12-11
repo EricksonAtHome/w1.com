@@ -1,4 +1,4 @@
-# W1.com API Reference & Route Directory
+# Arabic Diraco API Reference & Route Directory
 
 All RESTful endpoints are versioned under the `/api/v1` prefix. Unless otherwise stated, endpoints accepting JSON expect `Content-Type: application/json`. Endpoints marked **[Auth]** require a valid JWT Bearer token in the `Authorization: Bearer <token>` HTTP header.
 

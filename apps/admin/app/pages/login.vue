@@ -19,9 +19,9 @@ const isSubmitting = ref(false);
 const setupComplete = computed(() => route.query.setup === '1');
 
 const publicSiteUrl = computed(() => {
-  const api = String(config.public.w1ApiUrl || 'https://w1.com');
+  const api = String(config.public.arabicDiracoApiUrl || 'https://diraco.com');
   if (api.includes('localhost:5000')) return 'http://localhost:3000';
-  return 'https://w1.com';
+  return 'https://diraco.com';
 });
 
 const handleLogin = async () => {
@@ -42,11 +42,11 @@ const handleLogin = async () => {
 </script>
 
 <template>
-  <div class="w1-login-page">
+  <div class="arabicdiraco-login-page">
     <div id="login">
       <h1 class="logo">
-        <a :href="publicSiteUrl" title="W1 Foundation, Inc.">
-          <img src="/w1.svg" alt="W1 Foundation, Inc." class="logo-img" />
+        <a :href="publicSiteUrl" title="Arabic Diraco">
+          <img src="/brand/arabic-diraco-logo.svg" alt="Arabic Diraco" class="logo-img" />
         </a>
       </h1>
 
@@ -105,13 +105,13 @@ const handleLogin = async () => {
     </div>
 
     <p id="backtoblog">
-      <a :href="publicSiteUrl">&larr; Go to W1.com</a>
+      <a :href="publicSiteUrl">&larr; Go to Arabic Diraco</a>
     </p>
   </div>
 </template>
 
 <style scoped>
-.w1-login-page {
+.arabicdiraco-login-page {
   min-height: 100vh;
   background: #f1f1f1;
   font-family: -apple-system, "Segoe UI", Arial, sans-serif;

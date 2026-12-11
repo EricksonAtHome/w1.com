@@ -1,6 +1,6 @@
 <script lang="ts">
   import { playbackController } from '$lib/stores/player';
-  import type { RadioStation } from '@w1/sdk';
+  import type { RadioStation } from '@arabicdiraco/sdk';
 
   export let station: RadioStation;
 </script>
@@ -27,7 +27,7 @@
     on:click={() => playbackController.playTrack({
       id: station.id,
       title: station.name,
-      creator: station.currentProgram || 'W1 Radio',
+      creator: station.currentProgram || 'Arabic Diraco Radio',
       artworkUrl: station.logoUrl,
       streamUrl: station.streamUrl,
       type: 'radio',
@@ -69,7 +69,7 @@
     font-weight: 700;
     font-size: 0.75rem;
     padding: 0.2rem 0.5rem;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-md);
   }
 
   .pulse-dot {
@@ -126,7 +126,7 @@
   }
 
   .station-play-btn:hover {
-    background: var(--navy);
-    color: #FFFFFF;
+    background: var(--ad-palm);
+    color: #ffffff;
   }
 </style>

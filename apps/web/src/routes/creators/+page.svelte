@@ -9,15 +9,18 @@
 </script>
 
 <SeoHead
-  title="Creators & Journalists Directory — W1"
-  description="Discover independent journalists, podcast hosts, writers, and artists publishing on W1."
+  title="Creators & Journalists Directory — Arabic Diraco"
+  description="Discover independent journalists, podcast hosts, writers, and artists publishing on Arabic Diraco."
 />
 
+<div class="ad-band">
+  <div class="ad-band-inner">
+    <h1 class="ad-title">Creators & Authors</h1>
+    <p class="ad-subtitle">Independent thinkers, investigative reporters, and storytellers from around the globe.</p>
+  </div>
+</div>
+
 <div class="container creators-page">
-  <header class="page-header">
-    <h1 class="page-title">W1 Creators & Authors</h1>
-    <p class="page-subtitle">Independent thinkers, investigative reporters, and storytellers from around the globe.</p>
-  </header>
 
   {#if data.creators && data.creators.length > 0}
     <div class="creators-grid">
@@ -89,26 +92,6 @@
   .creators-page {
     padding-top: 2rem;
     padding-bottom: 5rem;
-  }
-
-  .page-header {
-    margin-bottom: 3rem;
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 1.5rem;
-  }
-
-  .page-title {
-    font-size: 2.5rem;
-    font-weight: 900;
-    letter-spacing: -0.03em;
-    color: var(--text-primary);
-  }
-
-  .page-subtitle {
-    font-size: 1.125rem;
-    color: var(--text-secondary);
-    margin-top: 0.5rem;
-    max-width: 680px;
   }
 
   .creators-grid {

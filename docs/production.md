@@ -1,7 +1,7 @@
-# W1.com — Production Deployment & Operations Guide
+# Arabic Diraco — Production Deployment & Operations Guide
 
 ## 1. Overview & High-Availability Architecture
-W1.com is a cloud-native, high-performance content platform designed to serve millions of global requests across web, mobile, smart TV, and third-party API clients. The platform operates as a modular monolith running .NET 9 ASP.NET Core with asynchronous background workers, an event outbox pattern, and distributed caching.
+Arabic Diraco is a cloud-native, high-performance content platform designed to serve millions of global requests across web, mobile, smart TV, and third-party API clients. The platform operates as a modular monolith running .NET 9 ASP.NET Core with asynchronous background workers, an event outbox pattern, and distributed caching.
 
 ```
                    ┌──────────────────────────────────────┐
@@ -13,7 +13,7 @@ W1.com is a cloud-native, high-performance content platform designed to serve mi
                    └──────┬────────────────────────┬──────┘
                           │                        │
              ┌────────────▼─────────┐    ┌─────────▼────────────┐
-             │  W1 API Instance 1   │    │  W1 API Instance 2   │
+             │  Arabic Diraco API Instance 1   │    │  Arabic Diraco API Instance 2   │
              │  (ASP.NET Core 9.0)  │    │  (ASP.NET Core 9.0)  │
              └──────┬──────┬────────┘    └────────┬──────┬──────┘
                     │      │                      │      │
@@ -55,7 +55,7 @@ ASPNETCORE_URLS=http://+:5000
 DOTNET_EnableDiagnostics=0
 
 # Database
-ConnectionStrings__DefaultConnection="Host=db.prod.internal;Port=5432;Database=w1_production;Username=w1_app;Password=<STRONG_DB_SECRET>;SslMode=Require;"
+ConnectionStrings__DefaultConnection="Host=db.prod.internal;Port=5432;Database=arabicdiraco_production;Username=arabicdiraco_app;Password=<STRONG_DB_SECRET>;SslMode=Require;"
 DatabaseOptions__CommandTimeoutSeconds=30
 DatabaseOptions__EnableSensitiveDataLogging=false
 
@@ -64,20 +64,20 @@ ConnectionStrings__Redis="redis.prod.internal:6379,password=<REDIS_AUTH_SECRET>,
 
 # JWT Authentication
 Jwt__Secret="<MIN_32_CHAR_CRYPTOGRAPHIC_SECRET_KEY>"
-Jwt__Issuer="https://w1.com"
-Jwt__Audience="https://w1.com"
+Jwt__Issuer="https://diraco.com"
+Jwt__Audience="https://diraco.com"
 Jwt__AccessTokenMinutes=15
 Jwt__RefreshTokenDays=30
 
 # Cloud Object Storage
 Storage__Provider="S3" # or "GCS", "AzureBlob", "Local"
-Storage__Bucket="w1-media-production"
+Storage__Bucket="arabicdiraco-media-production"
 Storage__Region="us-east-1"
 Storage__AccessKey="<CLOUD_STORAGE_KEY>"
 Storage__SecretKey="<CLOUD_STORAGE_SECRET>"
 
 # Content Delivery Network
-Cdn__BaseUrl="https://cdn.w1.com"
+Cdn__BaseUrl="https://cdn.diraco.com"
 Cdn__SignedUrlKey="<CDN_SIGNING_KEY>"
 
 # External Payment Gateways
@@ -94,7 +94,7 @@ PaymentOptions__StripeWebhookSecret="whsec_..."
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: w1-api
+  name: arabicdiraco-api
   namespace: production
 spec:
   replicas: 4
@@ -105,15 +105,15 @@ spec:
       maxUnavailable: 0
   selector:
     matchLabels:
-      app: w1-api
+      app: arabicdiraco-api
   template:
     metadata:
       labels:
-        app: w1-api
+        app: arabicdiraco-api
     spec:
       containers:
-      - name: w1-api
-        image: w1-api:latest
+      - name: arabicdiraco-api
+        image: arabicdiraco-api:latest
         ports:
         - containerPort: 5000
         livenessProbe:
@@ -164,7 +164,7 @@ spec:
   - Recovery Time Objective (RTO): < 30 minutes.
   - Recovery Point Objective (RPO): < 5 minutes.
 - **Object Storage**:
-  - Cross-region replication enabled on `w1-media-production`.
+  - Cross-region replication enabled on `arabicdiraco-media-production`.
   - Object versioning enabled to protect against accidental deletion.
 
 ---

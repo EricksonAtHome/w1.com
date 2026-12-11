@@ -1,7 +1,7 @@
-# W1.com — Security Architecture & Threat Model
+# Arabic Diraco — Security Architecture & Threat Model
 
 ## 1. Executive Summary & Security Posture
-The W1.com platform enforces defense-in-depth across authentication, authorization, data protection, network boundaries, input validation, and audit immutability. The architecture adheres to OWASP Top 10 and OWASP ASVS (Application Security Verification Standard) guidelines.
+The Arabic Diraco platform enforces defense-in-depth across authentication, authorization, data protection, network boundaries, input validation, and audit immutability. The architecture adheres to OWASP Top 10 and OWASP ASVS (Application Security Verification Standard) guidelines.
 
 ---
 
@@ -12,7 +12,7 @@ The W1.com platform enforces defense-in-depth across authentication, authorizati
 | **Brute Force / Credential Stuffing** | Account takeover | Fixed-window rate limiting on `/api/v1/auth/*` (10 requests/min/IP), PBKDF2 with HMAC-SHA256 password hashing (100,000 iterations), account lockout upon consecutive failures. |
 | **Token Theft / Replay Attacks** | Unauthorized session access | Refresh token rotation with **token family reuse detection**. Submitting an already revoked token triggers immediate revocation of all user sessions and logs a critical security incident. |
 | **Broken Object-Level Auth (IDOR)** | Horizontal privilege escalation | Multi-tenant ownership checks in application services verifying `entity.AuthorId == currentUserId` or `IsInRole("Admin")`. |
-| **Tampering with Audit Logs / Ledgers** | Fraud & unprovable actions | Strict EF Core `ChangeTracker` interceptor in `W1DbContext.SaveChangesAsync` that throws `InvalidOperationException` if any `AuditLog` or `FinancialTransaction` is modified or deleted. |
+| **Tampering with Audit Logs / Ledgers** | Fraud & unprovable actions | Strict EF Core `ChangeTracker` interceptor in `ArabicDiracoDbContext.SaveChangesAsync` that throws `InvalidOperationException` if any `AuditLog` or `FinancialTransaction` is modified or deleted. |
 | **Denial of Service (DoS / Resource Exhaustion)** | Service degradation | Tiered rate limiting across endpoints (`auth`, `uploads`, `comments`, `search`, `public`, `admin`), bounded query string limits (max 200 chars), and strict pagination ceilings (max 100 items). |
 | **Path Traversal & Unsafe Media Uploads** | Remote code execution | Whitelist-based file extension verification (`.mp3`, `.wav`, `.m4a`, etc.), MIME sniffing validation, cryptographic filename generation (GUIDv4), and storage outside web root. |
 | **Sensitive Data Exposure** | Credential leak in logs/responses | Sensitive properties (`Password`, `Secret`, `ApiKey`) omitted from DTO contracts, JWT payload minimal (User ID, Email, Role only), Serilog masking on sensitive fields. |

@@ -12,17 +12,17 @@
 </script>
 
 <SeoHead
-  title="My Playlists — W1"
-  description="Manage your custom audio and podcast playlists on W1."
+  title="My Playlists — Arabic Diraco"
+  description="Manage your custom audio and podcast playlists on Arabic Diraco."
   noIndex={true}
 />
 
-<div class="container playlists-page">
-  <header class="page-header">
+<div class="ad-band">
+  <div class="ad-band-inner">
     <div class="header-row">
       <div>
-        <h1 class="page-title">My Playlists</h1>
-        <p class="page-subtitle">Custom queues and collections across podcasts and music.</p>
+        <h1 class="ad-title">My Playlists</h1>
+        <p class="ad-subtitle">Custom queues and collections across podcasts and music.</p>
       </div>
 
       <button
@@ -33,7 +33,10 @@
         + New Playlist
       </button>
     </div>
-  </header>
+  </div>
+</div>
+
+<div class="container playlists-page">
 
   {#if isCreateModalOpen}
     <div class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -146,12 +149,6 @@
     padding-bottom: 5rem;
   }
 
-  .page-header {
-    margin-bottom: 2.5rem;
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 1.5rem;
-  }
-
   .header-row {
     display: flex;
     justify-content: space-between;
@@ -160,22 +157,9 @@
     gap: 1rem;
   }
 
-  .page-title {
-    font-size: 2.5rem;
-    font-weight: 900;
-    letter-spacing: -0.03em;
-    color: var(--text-primary);
-  }
-
-  .page-subtitle {
-    font-size: 1.125rem;
-    color: var(--text-secondary);
-    margin-top: 0.5rem;
-  }
-
   .create-btn {
     padding: 0.6rem 1.4rem;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-md);
     background: var(--accent);
     color: #FFFFFF;
     font-weight: 700;

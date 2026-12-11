@@ -6,7 +6,7 @@ export const load: PageServerLoad = async ({ locals }) => {
     throw redirect(303, '/login?redirectTo=/playlists');
   }
 
-  const playlists = await locals.w1.getPlaylists().catch(() => []);
+  const playlists = await locals.arabicdiraco.getPlaylists().catch(() => []);
   return { playlists };
 };
 
@@ -26,7 +26,7 @@ export const actions: Actions = {
     }
 
     try {
-      const created = await locals.w1.createPlaylist({ title, description, isPublic });
+      const created = await locals.arabicdiraco.createPlaylist({ title, description, isPublic });
       return { success: true, created };
     } catch {
       return fail(500, { error: 'Failed to create playlist. Please try again.' });

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arabicdiraco-sdk"
+version = "1.0.0"
+description = "Official Python SDK for Arabic Diraco API Platform"
+readme = "README.md"
+authors = [{ name = "Arabic Diraco Developer Platform Team", email = "developers@diraco.com" }]
+license = { text = "MIT" }
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+requires-python = ">=3.9"
+
+[project.urls]
+Homepage = "https://diraco.com/developers"
+Documentation = "https://diraco.com/docs/api"

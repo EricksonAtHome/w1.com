@@ -9,18 +9,18 @@
 ## 2. Immediate Triage & Diagnostics
 1. **Check Live Health Probes**:
    ```bash
-   curl -I https://api.w1.com/health/live
-   curl -I https://api.w1.com/health/ready
+   curl -I https://api.diraco.com/health/live
+   curl -I https://api.diraco.com/health/ready
    ```
 2. **Inspect Container & Pod Status**:
    ```bash
-   kubectl get pods -n production -l app=w1-api
+   kubectl get pods -n production -l app=arabicdiraco-api
    kubectl describe pod <failing-pod-name> -n production
    ```
 3. **Query Structured Logs**:
    ```bash
    # Tail last 100 errors with correlation IDs
-   kubectl logs -n production -l app=w1-api --tail=100 | grep -E '"Level":"(Error|Fatal)"'
+   kubectl logs -n production -l app=arabicdiraco-api --tail=100 | grep -E '"Level":"(Error|Fatal)"'
    ```
 
 ## 3. Escalation & Mitigation Procedures
@@ -30,18 +30,18 @@
 2. **Horizontal Pod Autoscaling (HPA)**:
    ```bash
    # Manually scale out replicas during load spike
-   kubectl scale deployment w1-api -n production --replicas=12
+   kubectl scale deployment arabicdiraco-api -n production --replicas=12
    ```
 3. **Rolling Restart**:
    ```bash
-   kubectl rollout restart deployment w1-api -n production
-   kubectl rollout status deployment w1-api -n production
+   kubectl rollout restart deployment arabicdiraco-api -n production
+   kubectl rollout status deployment arabicdiraco-api -n production
    ```
 4. **Rollback Bad Release**:
    ```bash
-   kubectl rollout undo deployment w1-api -n production
+   kubectl rollout undo deployment arabicdiraco-api -n production
    ```
 
 ## 4. Post-Incident Review
 - Verify Prometheus metrics: `http_requests_total`, `http_request_duration_seconds`.
-- Check OpenTelemetry traces via `W1Metrics.ActivitySource` for slow database or external HTTP dependencies.
+- Check OpenTelemetry traces via `ArabicDiracoMetrics.ActivitySource` for slow database or external HTTP dependencies.

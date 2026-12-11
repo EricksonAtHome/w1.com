@@ -1,16 +1,16 @@
-# W1.com — System Architecture & Design Specification
+# Arabic Diraco — System Architecture & Design Specification
 
 ## 1. Architectural Philosophy
-W1.com is built as a highly structured, scalable **Modular Monolith** in .NET 9. This design balances bounded context isolation and fast local execution with minimal operational complexity, while maintaining clear separation of concerns that allows seamless extraction of microservices if scale demands.
+Arabic Diraco is built as a highly structured, scalable **Modular Monolith** in .NET 9. This design balances bounded context isolation and fast local execution with minimal operational complexity, while maintaining clear separation of concerns that allows seamless extraction of microservices if scale demands.
 
 ```mermaid
 graph TD
-    Client[Web / Mobile / TV / 3rd Party Clients] -->|HTTPS / WSS| Api[W1.Api Layer]
+    Client[Web / Mobile / TV / 3rd Party Clients] -->|HTTPS / WSS| Api[ArabicDiraco.Api Layer]
     
     subgraph Modular Monolith Core
-        Api -->|DTOs & Commands| App[W1.Application Layer]
-        App -->|Entities & Rules| Domain[W1.Domain Layer]
-        Infra[W1.Infrastructure Layer] -.->|Implements Interfaces| App
+        Api -->|DTOs & Commands| App[ArabicDiraco.Application Layer]
+        App -->|Entities & Rules| Domain[ArabicDiraco.Domain Layer]
+        Infra[ArabicDiraco.Infrastructure Layer] -.->|Implements Interfaces| App
         Infra --> Domain
         Api --> Infra
     end
@@ -32,23 +32,23 @@ graph TD
 
 ## 2. Project Layers & Responsibilities
 
-### `W1.Domain` (Core Business Rules & Models)
+### `ArabicDiraco.Domain` (Core Business Rules & Models)
 - **Zero External Dependencies**: Pure C# domain entities, enumerations, value objects, and domain events.
 - **Entities**: `User`, `Article`, `Podcast`, `AudioTrack`, `RadioStation`, `Book`, `Media`, `MediaProcessingJob`, `OutboxMessage`, `AbuseEvent`, `AuditLog`, `FinancialTransaction`.
 - **Enums**: `JobStatus` (`QUEUED`, `PROCESSING`, `COMPLETED`, `FAILED`, `DEAD_LETTER`, `RETRYABLE`), `JobPriority`, `ContentPublishStatus`, `UserRole`, `SubscriptionTier`.
 
-### `W1.Application` (Orchestration & Business Logic)
+### `ArabicDiraco.Application` (Orchestration & Business Logic)
 - **Interfaces**: DB context abstraction (`IApplicationDbContext`), storage (`IStorageService`), media processing (`IMediaProcessor`), secret providers (`ISecretProvider`), feature flags (`IFeatureFlagService`).
 - **Services**: `AuthService`, `MediaService`, `SearchService`, `RecommendationService`, `MonetizationService`, `SocialService`, `CreatorService`.
 - **DTOs & Validation**: Strongly typed request/response contracts with input bounds and pagination constraints.
 
-### `W1.Infrastructure` (Data Access & External Adapters)
-- **Persistence**: `W1DbContext` with index configurations, connection pooling, and strict entity immutability guards for `AuditLog` and `FinancialTransaction`.
+### `ArabicDiraco.Infrastructure` (Data Access & External Adapters)
+- **Persistence**: `ArabicDiracoDbContext` with index configurations, connection pooling, and strict entity immutability guards for `AuditLog` and `FinancialTransaction`.
 - **Media Pipeline**: `MediaProcessingJobService` with priority claiming, heartbeat tracking, stuck job reclamation, and exponential backoff retry.
 - **Secret Providers**: `EnvironmentSecretProvider` with integration paths for AWS Secrets Manager, Azure Key Vault, and GCP Secret Manager.
-- **Observability**: Custom OpenTelemetry metrics (`W1Metrics.Meter`) and distributed tracing (`W1Metrics.ActivitySource`).
+- **Observability**: Custom OpenTelemetry metrics (`ArabicDiracoMetrics.Meter`) and distributed tracing (`ArabicDiracoMetrics.ActivitySource`).
 
-### `W1.Api` (Presentation & HTTP Pipeline)
+### `ArabicDiraco.Api` (Presentation & HTTP Pipeline)
 - **Controllers**: Versioned REST controllers (`/api/v1/...`) with tiered rate limiting.
 - **SignalR Hubs**: `RadioHub`, `NotificationHub`, `MediaProcessingHub`.
 - **Middlewares**: `CorrelationIdMiddleware`, `ExceptionHandlingMiddleware`, `SecurityHeadersMiddleware`, `MaintenanceModeMiddleware`.

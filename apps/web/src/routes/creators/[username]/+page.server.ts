@@ -3,12 +3,12 @@ import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
   try {
-    const creator = await locals.w1.getCreatorByUsername(params.username);
+    const creator = await locals.arabicdiraco.getCreatorByUsername(params.username);
     if (!creator) {
       throw error(404, { message: 'Creator not found', code: 'NOT_FOUND' } as any);
     }
 
-    const articlesRes = await locals.w1.getNews({
+    const articlesRes = await locals.arabicdiraco.getNews({
       query: creator.displayName,
       pageSize: 6
     }).catch(() => ({ items: [] }));

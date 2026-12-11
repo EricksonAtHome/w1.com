@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" role="img" aria-label="Receipt split between three people">
+<defs><filter id="s" x="-30%" y="-20%" width="160%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#121417" flood-opacity=".16"/></filter></defs>
+<g filter="url(#s)" transform="rotate(-6 220 220)">
+<polygon points="150,60 290,60 290,380 290,380 276,392 262,380 248,392 234,380 220,392 206,380 192,392 178,380 164,392 150,380 150,380" fill="#fff"/>
+<text x="172" y="112" fill="#121417" font-size="15" font-weight="800" font-family="Plus Jakarta Sans, Inter, system-ui, -apple-system, Segoe UI, sans-serif">Dinner</text>
+<text x="172" y="130" fill="#6b7079" font-size="10" font-family="Plus Jakarta Sans, Inter, system-ui, -apple-system, Segoe UI, sans-serif">3 people</text>
+<rect x="172" y="150" width="84" height="9" rx="4.5" fill="#c4c7cd"/><rect x="254" y="150" width="34" height="9" rx="4.5" fill="#c4c7cd"/><rect x="172" y="180" width="70" height="9" rx="4.5" fill="#c4c7cd"/><rect x="260" y="180" width="28" height="9" rx="4.5" fill="#c4c7cd"/><rect x="172" y="210" width="96" height="9" rx="4.5" fill="#c4c7cd"/><rect x="248" y="210" width="40" height="9" rx="4.5" fill="#c4c7cd"/><rect x="172" y="240" width="62" height="9" rx="4.5" fill="#c4c7cd"/><rect x="258" y="240" width="30" height="9" rx="4.5" fill="#c4c7cd"/>
+<line x1="172" y1="282" x2="288" y2="282" stroke="#e6e7eb" stroke-dasharray="4 4"/>
+<text x="172" y="310" fill="#121417" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, Inter, system-ui, -apple-system, Segoe UI, sans-serif">Total</text><text x="288" y="310" text-anchor="end" fill="#121417" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, Inter, system-ui, -apple-system, Segoe UI, sans-serif">186.00</text>
+<text x="172" y="340" fill="#4d74a4" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, Inter, system-ui, -apple-system, Segoe UI, sans-serif">62.00 each</text></g>
+</svg>

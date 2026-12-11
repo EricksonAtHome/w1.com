@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const client = useW1Client();
+const client = useArabicDiracoClient();
 const stations = ref<any[]>([]);
 
 onMounted(async () => {

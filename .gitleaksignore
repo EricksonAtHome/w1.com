@@ -1,0 +1,48 @@
+# Findings of gitleaks (https://github.com/gitleaks/gitleaks) that were reviewed and are not secrets, or are in
+# history that can't be rewritten. CI fails on any finding not listed here. Add a line only after reviewing it, with a
+# comment saying why. Reviewed 10 Dec 2026 (docs/autonomous/KNOWN_ISSUES.md).
+
+# API documentation: example tokens and keys (arabicdiraco_live_..., example JWTs) that were never issued.
+1c2e36b0778cf4b2bbd49e52663f762ef4f7bbd7:docs/api/api-keys.md:generic-api-key:30
+1c2e36b0778cf4b2bbd49e52663f762ef4f7bbd7:docs/api/authentication.md:generic-api-key:10
+1c2e36b0778cf4b2bbd49e52663f762ef4f7bbd7:docs/api/examples/api-keys.md:generic-api-key:7
+1c2e36b0778cf4b2bbd49e52663f762ef4f7bbd7:docs/api/examples/auth-login.md:generic-api-key:21
+1c2e36b0778cf4b2bbd49e52663f762ef4f7bbd7:docs/api/examples/auth-login.md:generic-api-key:22
+1c2e36b0778cf4b2bbd49e52663f762ef4f7bbd7:docs/api/examples/oauth-pkce.md:generic-api-key:22
+1c2e36b0778cf4b2bbd49e52663f762ef4f7bbd7:docs/api/examples/oauth-pkce.md:generic-api-key:25
+1c2e36b0778cf4b2bbd49e52663f762ef4f7bbd7:docs/api/oauth.md:generic-api-key:46
+1c2e36b0778cf4b2bbd49e52663f762ef4f7bbd7:docs/api/oauth.md:generic-api-key:49
+7a0c7cb626d4e3d716c8f6ca81a4f8ae555c0912:docs/api/api-keys.md:generic-api-key:23
+7a0c7cb626d4e3d716c8f6ca81a4f8ae555c0912:docs/api/api-keys.md:generic-api-key:30
+7a0c7cb626d4e3d716c8f6ca81a4f8ae555c0912:docs/api/authentication.md:generic-api-key:10
+7a0c7cb626d4e3d716c8f6ca81a4f8ae555c0912:docs/api/examples/api-keys.md:generic-api-key:7
+7a0c7cb626d4e3d716c8f6ca81a4f8ae555c0912:docs/api/examples/oauth-pkce.md:generic-api-key:25
+7a0c7cb626d4e3d716c8f6ca81a4f8ae555c0912:docs/api/oauth.md:generic-api-key:49
+b18fe01975b899c4a1f6c6fae88f0e2d48ea9a98:docs/api/api-keys.md:generic-api-key:23
+b18fe01975b899c4a1f6c6fae88f0e2d48ea9a98:docs/api/api-keys.md:generic-api-key:30
+b18fe01975b899c4a1f6c6fae88f0e2d48ea9a98:docs/api/authentication.md:generic-api-key:10
+b18fe01975b899c4a1f6c6fae88f0e2d48ea9a98:docs/api/examples/api-keys.md:generic-api-key:7
+b18fe01975b899c4a1f6c6fae88f0e2d48ea9a98:docs/api/examples/oauth-pkce.md:generic-api-key:25
+b18fe01975b899c4a1f6c6fae88f0e2d48ea9a98:docs/api/oauth.md:generic-api-key:49
+
+# Test fixtures: made-up keys the unit and integration tests generate or compare.
+1386fc04694d2b75d5fe35a33f9271ac1c9ae524:tests/W1.IntegrationTests/MediaPlatformIntegrationTests.cs:generic-api-key:91
+1c2e36b0778cf4b2bbd49e52663f762ef4f7bbd7:tests/W1.UnitTests/Step6UnitTests.cs:generic-api-key:288
+1c2e36b0778cf4b2bbd49e52663f762ef4f7bbd7:tests/W1.UnitTests/Step8UnitTests.cs:generic-api-key:135
+1c2e36b0778cf4b2bbd49e52663f762ef4f7bbd7:tests/W1.UnitTests/Step8UnitTests.cs:generic-api-key:30
+1c2e36b0778cf4b2bbd49e52663f762ef4f7bbd7:tests/W1.UnitTests/Step8UnitTests.cs:generic-api-key:54
+7a0c7cb626d4e3d716c8f6ca81a4f8ae555c0912:tests/ArabicDiraco.UnitTests/Step8UnitTests.cs:generic-api-key:30
+7a0c7cb626d4e3d716c8f6ca81a4f8ae555c0912:tests/ArabicDiraco.UnitTests/Step8UnitTests.cs:generic-api-key:54
+b18fe01975b899c4a1f6c6fae88f0e2d48ea9a98:tests/ArabicDiraco.UnitTests/Step8UnitTests.cs:generic-api-key:30
+b18fe01975b899c4a1f6c6fae88f0e2d48ea9a98:tests/ArabicDiraco.UnitTests/Step8UnitTests.cs:generic-api-key:54
+
+# README: the placeholder Jwt__Secret="REPLACE_WITH_A..." in the setup instructions.
+818f176215d6fef788555fa44663b583b94fc414:README.md:generic-api-key:151
+
+# logo.dev publishable key (pk_...): public by design, sent by every browser that loads a market logo.
+bb44d9558996afbbd02220df51e336e2a865cd30:apps/web/src/lib/markets/logos.ts:generic-api-key:8
+
+# Firebase web API key of an unrelated project (Desktop/Robbie_Art/id/nID), committed by mistake and deleted in
+# 824577d7. Firebase web keys identify a project and are not secret on their own, but it is still public in history:
+# the owner should restrict it to its websites in Google Cloud, or rotate it. Rewriting history would need a force push.
+91394ce4b3488948edbdca52fdd2da43d93085c7:Desktop/Robbie_Art/id/nID/src/lib/firebase.ts:gcp-api-key:6

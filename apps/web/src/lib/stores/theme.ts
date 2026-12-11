@@ -5,7 +5,7 @@ export type Theme = 'light' | 'dark' | 'system';
 
 function createThemeStore() {
   const initialTheme: Theme = browser
-    ? ((localStorage.getItem('w1_theme') as Theme) || 'light')
+    ? ((localStorage.getItem('arabicdiraco_theme') as Theme) || 'light')
     : 'light';
 
   const { subscribe, set } = writable<Theme>(initialTheme);
@@ -13,8 +13,8 @@ function createThemeStore() {
   function applyTheme(theme: Theme) {
     if (!browser) return;
 
-    localStorage.setItem('w1_theme', theme);
-    document.cookie = `w1_theme=${theme}; path=/; max-age=31536000; SameSite=Lax`;
+    localStorage.setItem('arabicdiraco_theme', theme);
+    document.cookie = `arabicdiraco_theme=${theme}; path=/; max-age=31536000; SameSite=Lax`;
 
     const isDark =
       theme === 'dark' ||
@@ -34,7 +34,7 @@ function createThemeStore() {
       applyTheme(theme);
     },
     toggle: () => {
-      const current = browser ? (localStorage.getItem('w1_theme') as Theme) || 'system' : 'system';
+      const current = browser ? (localStorage.getItem('arabicdiraco_theme') as Theme) || 'system' : 'system';
       const next: Theme = current === 'dark' ? 'light' : 'dark';
       set(next);
       applyTheme(next);
@@ -43,7 +43,7 @@ function createThemeStore() {
       if (browser) {
         applyTheme(initialTheme);
         window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-          const current = (localStorage.getItem('w1_theme') as Theme) || 'system';
+          const current = (localStorage.getItem('arabicdiraco_theme') as Theme) || 'system';
           if (current === 'system') applyTheme('system');
         });
       }

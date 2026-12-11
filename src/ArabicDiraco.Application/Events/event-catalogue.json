@@ -1,0 +1,895 @@
+{
+  "$comment": "Every platform event type and version, with the JSON Schema (draft-07) its payload must follow. Publishing an event that is not listed here, or whose payload does not match, fails. Never change a version that has shipped: add a new version and mark the old one deprecated. Payloads carry ids and facts, never secrets; personal details stay in their own tables.",
+  "classifications": {
+    "public": "May leave DIRACO, for example to developer webhooks.",
+    "internal": "For DIRACO's own modules and staff.",
+    "personal": "Points to a person. Only people who may manage events see the payload.",
+    "financial": "Financial records. Only people who may manage events see the payload."
+  },
+  "events": [
+    {
+      "type": "user.registered",
+      "version": 1,
+      "title": "Account registered",
+      "description": "Someone created an account on the website. Carries the account id only; the email address and name stay in the user table.",
+      "source": "identity",
+      "classification": "personal",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "userId",
+          "registeredAtUtc",
+          "method"
+        ],
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "registeredAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "email"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "product.created",
+      "version": 1,
+      "title": "Product created",
+      "description": "A DIRACO product was added to the product registry. New products start in draft.",
+      "source": "products",
+      "classification": "internal",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "productId",
+          "productKey",
+          "name",
+          "status"
+        ],
+        "properties": {
+          "productId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "productKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          }
+        }
+      }
+    },
+    {
+      "type": "product.status_changed",
+      "version": 1,
+      "title": "Product status changed",
+      "description": "A product moved between draft, live, maintenance and retired.",
+      "source": "products",
+      "classification": "internal",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "productId",
+          "productKey",
+          "from",
+          "to"
+        ],
+        "properties": {
+          "productId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "productKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "from": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          }
+        }
+      }
+    },
+    {
+      "type": "ledger.entry.posted",
+      "version": 1,
+      "title": "Journal entry posted",
+      "description": "A journal entry was posted to a legal entity's general ledger. It records an accounting fact; it is not proof that money moved or that a payment settled.",
+      "source": "ledger",
+      "classification": "financial",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entryId",
+          "legalEntity",
+          "number",
+          "entryDate",
+          "totalMinor",
+          "currency"
+        ],
+        "properties": {
+          "entryId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "legalEntity": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "entryDate": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "totalMinor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          }
+        }
+      }
+    },
+    {
+      "type": "ledger.entry.reversed",
+      "version": 1,
+      "title": "Journal entry reversed",
+      "description": "A posted journal entry was reversed by a new posted entry with the opposite lines. Like any posting, not proof of a payment.",
+      "source": "ledger",
+      "classification": "financial",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entryId",
+          "legalEntity",
+          "number",
+          "entryDate",
+          "totalMinor",
+          "currency",
+          "reversalOfEntryId"
+        ],
+        "properties": {
+          "entryId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "legalEntity": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "entryDate": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "totalMinor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "reversalOfEntryId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      }
+    },
+    {
+      "type": "approval.decided",
+      "version": 1,
+      "title": "Approval decision",
+      "description": "Someone approved or rejected an approval request. The status says where the request stood right after this vote: pending while more approvals are needed, approved when it is about to run, or rejected.",
+      "source": "governance",
+      "classification": "internal",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId",
+          "operation",
+          "impact",
+          "decision",
+          "status",
+          "approvals",
+          "requiredApprovals"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "impact": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "approved",
+              "rejected"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "approvals": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "requiredApprovals": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "content.article.published",
+      "version": 1,
+      "title": "Article published",
+      "description": "A news article became visible on the website: published directly, after review, or at its scheduled time.",
+      "source": "content",
+      "classification": "public",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "articleId",
+          "slug",
+          "title",
+          "publishedAtUtc"
+        ],
+        "properties": {
+          "articleId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "publishedAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    {
+      "type": "content.episode.published",
+      "version": 1,
+      "title": "Podcast episode published",
+      "description": "A podcast episode became available: published directly or at its scheduled time.",
+      "source": "content",
+      "classification": "public",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "episodeId",
+          "podcastId",
+          "slug",
+          "title",
+          "publishedAtUtc"
+        ],
+        "properties": {
+          "episodeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "podcastId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "publishedAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    {
+      "type": "technology.project.approved",
+      "version": 1,
+      "title": "Open-source project approved for integration",
+      "description": "An open-source project in the technology registry was approved for integration through an approval request.",
+      "source": "technology",
+      "classification": "internal",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "projectKey",
+          "name",
+          "approvalRequestId"
+        ],
+        "properties": {
+          "projectKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "approvalRequestId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      }
+    },
+    {
+      "type": "corporate.ownership.changed",
+      "version": 1,
+      "title": "Shareholding changed",
+      "description": "A shareholding in a legal entity of the group was added, corrected or ended. It records what the share register says; it is not a payment or a transfer of money.",
+      "source": "corporate",
+      "classification": "internal",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ownershipId",
+          "heldEntity",
+          "change",
+          "ownerType",
+          "ownerEntity",
+          "ownerPartyId",
+          "sharesPercent",
+          "votingPercent",
+          "effectiveFrom",
+          "effectiveTo"
+        ],
+        "properties": {
+          "ownershipId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "heldEntity": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "change": {
+            "type": "string",
+            "enum": [
+              "added",
+              "updated",
+              "ended"
+            ]
+          },
+          "ownerType": {
+            "type": "string",
+            "enum": [
+              "entity",
+              "party"
+            ]
+          },
+          "ownerEntity": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "ownerPartyId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "sharesPercent": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+          },
+          "votingPercent": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          },
+          "effectiveFrom": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "effectiveTo": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        }
+      }
+    },
+    {
+      "type": "corporate.appointment.changed",
+      "version": 1,
+      "title": "Appointment changed",
+      "description": "Someone was appointed to an office in a legal entity of the group (director, chair, representative, auditor), the appointment was corrected, or it ended.",
+      "source": "corporate",
+      "classification": "personal",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "appointmentId",
+          "entity",
+          "change",
+          "role",
+          "partyId",
+          "holderEntity",
+          "signingAuthority",
+          "startsOn",
+          "endsOn"
+        ],
+        "properties": {
+          "appointmentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "entity": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "change": {
+            "type": "string",
+            "enum": [
+              "added",
+              "updated",
+              "ended"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "partyId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "holderEntity": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "signingAuthority": {
+            "type": "string",
+            "enum": [
+              "none",
+              "sole",
+              "joint"
+            ]
+          },
+          "startsOn": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "endsOn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        }
+      }
+    },
+    {
+      "type": "corporate.resolution.adopted",
+      "version": 1,
+      "title": "Resolution adopted",
+      "description": "A board or shareholders' resolution of a legal entity was recorded as adopted, after someone else approved the record. It gets the entity's next number and can't change any more.",
+      "source": "corporate",
+      "classification": "internal",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "resolutionId",
+          "entity",
+          "number",
+          "body",
+          "title",
+          "effectiveOn",
+          "approvalRequestId"
+        ],
+        "properties": {
+          "resolutionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "entity": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "body": {
+            "type": "string",
+            "enum": [
+              "board",
+              "shareholders"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "effectiveOn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "approvalRequestId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      }
+    },
+    {
+      "type": "brokerage.account.opened",
+      "version": 1,
+      "title": "Practice account opened",
+      "description": "A signed-in user opened their practice brokerage account. Simulation only: it holds simulated money.",
+      "source": "brokerage",
+      "classification": "personal",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "accountId",
+          "number",
+          "mode",
+          "currency"
+        ],
+        "properties": {
+          "accountId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "number": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "simulation"
+            ]
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          }
+        }
+      }
+    },
+    {
+      "type": "brokerage.cash.moved",
+      "version": 1,
+      "title": "Practice cash moved",
+      "description": "Simulated cash was added to, taken from or corrected in a practice account, as a balanced client ledger entry. No real money moved.",
+      "source": "brokerage",
+      "classification": "financial",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "accountId",
+          "ledgerEntryId",
+          "type",
+          "currency",
+          "amountMinor",
+          "mode"
+        ],
+        "properties": {
+          "accountId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ledgerEntryId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "deposit",
+              "withdrawal",
+              "correction"
+            ]
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "amountMinor": {
+            "type": "integer"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "simulation"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "brokerage.order.status",
+      "version": 1,
+      "title": "Order status changed",
+      "description": "A brokerage order moved to its next status: accepted, rejected, triggered, partially filled, filled, cancelled or expired. A status is not a settlement.",
+      "source": "brokerage",
+      "classification": "financial",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "orderId",
+          "accountId",
+          "clientOrderId",
+          "symbol",
+          "side",
+          "type",
+          "quantity",
+          "filledQuantity",
+          "from",
+          "status",
+          "reason",
+          "mode"
+        ],
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "accountId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "clientOrderId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "symbol": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "buy",
+              "sell"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "market",
+              "limit",
+              "stop",
+              "stop_limit"
+            ]
+          },
+          "quantity": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "filledQuantity": {
+            "type": "number",
+            "minimum": 0
+          },
+          "from": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "new",
+              "accepted",
+              "triggered",
+              "partially_filled",
+              "filled",
+              "cancelled",
+              "rejected",
+              "expired"
+            ]
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "simulation"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "brokerage.order.executed",
+      "version": 1,
+      "title": "Order executed",
+      "description": "The simulated broker filled (part of) an order, and the fill was booked in the client ledger. Simulated: no real securities or money moved.",
+      "source": "brokerage",
+      "classification": "financial",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "executionId",
+          "execId",
+          "orderId",
+          "accountId",
+          "symbol",
+          "side",
+          "quantity",
+          "price",
+          "valueMinor",
+          "feeMinor",
+          "currency",
+          "ledgerEntryId",
+          "mode"
+        ],
+        "properties": {
+          "executionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "execId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "orderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "accountId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "symbol": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "buy",
+              "sell"
+            ]
+          },
+          "quantity": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "price": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "valueMinor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "feeMinor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "ledgerEntryId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "simulation"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

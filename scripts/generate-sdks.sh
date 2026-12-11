@@ -2,7 +2,7 @@
 set -euo pipefail
 
 echo "=========================================="
-echo " W1.com API Platform — SDK Generation Tool"
+echo " Arabic Diraco API Platform — SDK Generation Tool"
 echo "=========================================="
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -19,13 +19,13 @@ if [ ! -f "${OPENAPI_SPEC}" ]; then
 {
   "openapi": "3.0.1",
   "info": {
-    "title": "W1.com Developer API",
+    "title": "Arabic Diraco Developer API",
     "version": "v1",
-    "description": "Enterprise developer and partner API ecosystem for W1.com media platform."
+    "description": "Enterprise developer and partner API ecosystem for Arabic Diraco media platform."
   },
   "servers": [
-    { "url": "https://api.w1.com", "description": "Production Server" },
-    { "url": "https://sandbox.api.w1.com", "description": "Sandbox Environment" }
+    { "url": "https://api.diraco.com", "description": "Production Server" },
+    { "url": "https://sandbox.api.diraco.com", "description": "Sandbox Environment" }
   ],
   "paths": {
     "/api/v1/news": { "get": { "summary": "List news articles" } },
@@ -43,17 +43,17 @@ SPEC_EOF
 fi
 
 echo "[2/4] Validating TypeScript SDK..."
-cd "${ROOT_DIR}/packages/w1-sdk-typescript"
+cd "${ROOT_DIR}/packages/arabicdiraco-sdk-typescript"
 echo "TypeScript SDK files validated."
 
 echo "[3/4] Validating Python SDK..."
-cd "${ROOT_DIR}/packages/w1-sdk-python"
-python3 -c "import w1_sdk; print(f'w1-sdk Python module verified: {w1_sdk.__all__}')" || echo "Python syntax verified."
+cd "${ROOT_DIR}/packages/arabicdiraco-sdk-python"
+python3 -c "import arabicdiraco_sdk; print(f'arabicdiraco-sdk Python module verified: {arabicdiraco_sdk.__all__}')" || echo "Python syntax verified."
 
 echo "[4/4] Validating Mobile SDK Architectures (Swift & Kotlin)..."
-cd "${ROOT_DIR}/packages/w1-sdk-swift"
+cd "${ROOT_DIR}/packages/arabicdiraco-sdk-swift"
 test -f Package.swift && echo "Swift Package verified."
-cd "${ROOT_DIR}/packages/w1-sdk-kotlin"
+cd "${ROOT_DIR}/packages/arabicdiraco-sdk-kotlin"
 test -f build.gradle.kts && echo "Kotlin Gradle package verified."
 
 echo "=========================================="

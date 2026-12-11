@@ -1,6 +1,6 @@
 <script lang="ts">
   import { getBrowserClient } from '$lib/api';
-  import type { ContentType } from '@w1/sdk';
+  import type { ContentType } from '@arabicdiraco/sdk';
 
   export let contentId: string;
   export let contentType: ContentType = 'Article';
@@ -52,7 +52,7 @@
     align-items: center;
     gap: 0.4rem;
     padding: 0.4rem 0.8rem;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-md);
     background: var(--bg-secondary);
     color: var(--text-secondary);
     font-size: 0.875rem;

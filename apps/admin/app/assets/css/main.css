@@ -1,5 +1,5 @@
 /* =============================================================================
-   W1 Admin — shadcn/ui theme
+   Arabic Diraco Admin — shadcn/ui theme
    Tokens from https://ui.shadcn.com/docs/theming (neutral base)
    ============================================================================= */
 
@@ -253,4 +253,27 @@ textarea.form-input {
 .form-input::placeholder,
 .search-input::placeholder {
   color: var(--muted-foreground);
+}
+
+/* Phones and tablets: wide tables scroll sideways inside their card instead of
+   being cut off, and page headers stack their title and button. */
+@media (max-width: 760px) {
+  .table-container {
+    overflow-x: auto !important;
+  }
+  .table-container table {
+    min-width: 40rem;
+  }
+  .page-header {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .page-title {
+    font-size: 1.25rem !important;
+  }
+  input,
+  textarea,
+  select {
+    font-size: 16px !important; /* stops iPhones zooming in on a tapped field */
+  }
 }

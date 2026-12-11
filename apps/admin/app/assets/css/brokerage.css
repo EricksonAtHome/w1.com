@@ -1,0 +1,21 @@
+/* Shared look of the brokerage pages (bk-*). Practice-money tables, filters and price colours. */
+.bk-sim { padding: 0.75rem 1rem; border-radius: var(--radius-md); background: var(--muted); font-size: 0.875rem; line-height: 1.5; }
+.bk-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); }
+.bk-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bk-sub { display: block; font-size: 0.75rem; white-space: normal; }
+.bk-note { font-size: 0.8125rem; margin: 0; }
+.bk-wrap { overflow-wrap: anywhere; }
+.bk-click { cursor: pointer; }
+.bk-click:hover td, .bk-click:focus-visible td { background: var(--muted); }
+.bk-click:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.bk-up { color: var(--success); }
+.bk-down { color: var(--danger); }
+.bk-filters { flex-wrap: wrap; }
+.bk-filters .cms-select { width: auto; flex: 1 1 10rem; }
+.bk-search { position: relative; display: flex; align-items: center; flex: 2 1 16rem; min-width: 0; }
+.bk-search svg { position: absolute; left: 0.75rem; color: var(--muted-foreground); pointer-events: none; }
+.bk-search input { padding-left: 2.25rem; width: 100%; }
+.bk-actions { display: flex; gap: 0.375rem; justify-content: flex-end; flex-wrap: wrap; }
+.bk-dl { display: grid; grid-template-columns: minmax(7rem, max-content) minmax(0, 1fr); gap: 0.375rem 1rem; font-size: 0.875rem; margin: 0; }
+.bk-dl dt { color: var(--muted-foreground); }
+.bk-dl dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }

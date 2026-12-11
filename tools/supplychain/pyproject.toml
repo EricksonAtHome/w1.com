@@ -1,0 +1,10 @@
+[project]
+name = "diraco-supplychain"
+version = "1.0.0"
+description = "SBOMs and the DIRACO licence policy for CI (standard library only)."
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

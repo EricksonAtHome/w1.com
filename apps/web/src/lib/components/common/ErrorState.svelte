@@ -44,7 +44,7 @@
   .status-badge {
     display: inline-block;
     padding: 0.25rem 0.75rem;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-md);
     background: var(--danger-subtle);
     color: var(--danger);
     font-size: 0.8125rem;

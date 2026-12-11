@@ -1,5 +1,5 @@
 {
-  "name": "@w1/admin",
+  "name": "@arabicdiraco/admin",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -14,7 +14,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@w1/sdk": "workspace:*",
+    "@arabicdiraco/sdk": "workspace:*",
     "clsx": "^2.1.1",
     "lucide-vue-next": "^1.0.0",
     "zod": "^3.24.2"

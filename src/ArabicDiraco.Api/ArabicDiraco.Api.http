@@ -1,0 +1,6 @@
+@Arabic Diraco.Api_HostAddress = http://localhost:5264
+
+GET {{Arabic Diraco.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

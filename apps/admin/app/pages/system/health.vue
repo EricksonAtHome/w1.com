@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const client = useW1Client();
+const client = useArabicDiracoClient();
 
 const health = ref<any>(null);
 const status = ref<any>(null);
@@ -44,7 +44,7 @@ onMounted(() => {
           <p class="overview-sub">Checked at {{ health?.timestampUtc ? new Date(health.timestampUtc).toLocaleTimeString() : 'now' }}</p>
         </div>
       </div>
-      <span class="version-tag">W1 API v{{ status?.version || '1.0.0' }}</span>
+      <span class="version-tag">Arabic Diraco API v{{ status?.version || '1.0.0' }}</span>
     </div>
 
     <!-- Health Checks Grid -->

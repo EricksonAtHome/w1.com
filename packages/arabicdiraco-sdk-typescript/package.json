@@ -1,0 +1,24 @@
+{
+  "name": "@arabicdiraco/sdk",
+  "version": "1.0.0",
+  "description": "Official TypeScript SDK for Arabic Diraco API Platform",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc"
+  },
+  "keywords": ["arabicdiraco", "sdk", "api", "media", "podcasts", "news", "audio"],
+  "author": "Arabic Diraco Developer Platform Team",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

@@ -5,8 +5,8 @@
 POST /webhooks/callback HTTP/1.1
 Host: client.example.com
 Content-Type: application/json
-X-W1-Event-ID: evt_87361524
-X-W1-Signature: t=1789238400,v1=5d41402abc4b2a76b9719d911017c592efc360814
+X-ArabicDiraco-Event-ID: evt_87361524
+X-ArabicDiraco-Signature: t=1789238400,v1=5d41402abc4b2a76b9719d911017c592efc360814
 
 {
   "id": "evt_87361524",

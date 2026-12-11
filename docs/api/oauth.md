@@ -1,6 +1,6 @@
 # OAuth 2.0 & PKCE Implementation Guide
 
-W1.com implements standard **RFC 6749** and **RFC 7636 (PKCE)**. The insecure Implicit Grant flow is strictly disabled.
+Arabic Diraco implements standard **RFC 6749** and **RFC 7636 (PKCE)**. The insecure Implicit Grant flow is strictly disabled.
 
 ## Supported Flows
 
@@ -19,7 +19,7 @@ const codeChallenge = base64Url(sha256(codeVerifier));
 #### Step 2: Redirect User to Authorization Endpoint
 ```http
 GET /oauth/authorize?response_type=code
-  &client_id=w1_app_my_client
+  &client_id=arabicdiraco_app_my_client
   &redirect_uri=https%3A%2F%2Fmyapp.example.com%2Fcallback
   &scope=news%3Aread%20podcasts%3Aread%20playlists%3Awrite
   &state=xyzState123
@@ -30,12 +30,12 @@ GET /oauth/authorize?response_type=code
 #### Step 3: Exchange Authorization Code for Tokens
 ```http
 POST /oauth/token HTTP/1.1
-Host: api.w1.com
+Host: api.diraco.com
 Content-Type: application/x-www-form-urlencoded
 
 grant_type=authorization_code
-  &client_id=w1_app_my_client
-  &code=w1_code_abc123456
+  &client_id=arabicdiraco_app_my_client
+  &code=arabicdiraco_code_abc123456
   &redirect_uri=https%3A%2F%2Fmyapp.example.com%2Fcallback
   &code_verifier=E9Melhoa2OwvFrGMTJguCH5rtx642N...
 ```
@@ -46,7 +46,7 @@ grant_type=authorization_code
   "access_token": "eyJhbGciOiJIUzI1Ni...",
   "token_type": "Bearer",
   "expires_in": 900,
-  "refresh_token": "w1_rt_7890abcdef...",
+  "refresh_token": "arabicdiraco_rt_7890abcdef...",
   "scope": "news:read podcasts:read playlists:write"
 }
 ```
@@ -57,8 +57,8 @@ Refresh tokens automatically rotate on each use. If an old, already-revoked refr
 ### 3. Token Revocation (RFC 7009)
 ```http
 POST /oauth/revoke HTTP/1.1
-Host: api.w1.com
+Host: api.diraco.com
 Content-Type: application/x-www-form-urlencoded
 
-token=w1_rt_7890abcdef&token_type_hint=refresh_token
+token=arabicdiraco_rt_7890abcdef&token_type_hint=refresh_token
 ```

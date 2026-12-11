@@ -17,7 +17,7 @@
     'image': book.coverImageUrl,
     'author': {
       '@type': 'Person',
-      'name': book.author || book.creator?.displayName || 'W1 Author'
+      'name': book.author || book.creator?.displayName || 'Arabic Diraco Author'
     },
     'isbn': book.isbn,
     'numberOfPages': book.pageCount
@@ -28,90 +28,85 @@
 </script>
 
 <SeoHead
-  title="{book.title} — {book.author || 'W1 Books'}"
-  description={book.description || `Read ${book.title} on W1.`}
+  title="{book.title} — {book.author || 'Arabic Diraco Books'}"
+  description={book.description || `Read ${book.title} on Arabic Diraco.`}
   image={book.coverImageUrl}
   type="book"
   {schema}
 />
 
-<div class="container book-details-page">
-  <!-- Breadcrumbs -->
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <a href="/">Home</a>
-    <span class="sep">/</span>
-    <a href="/books">Books</a>
-    <span class="sep">/</span>
-    <span class="current">{book.title}</span>
-  </nav>
-
-  <!-- Book Header Card -->
-  <header class="book-header">
-    <div class="book-cover-box">
-      {#if book.coverImageUrl}
-        <img src={book.coverImageUrl} alt={book.title} class="book-cover" />
-      {:else}
-        <div class="book-cover-placeholder">
-          <span>{book.title}</span>
-        </div>
-      {/if}
-    </div>
-
-    <div class="book-info">
-      {#if book.genre}
-        <span class="genre-pill">{book.genre}</span>
-      {/if}
-
-      <h1 class="book-title">{book.title}</h1>
-      <p class="book-author">By <strong>{book.author || book.creator?.displayName || 'W1 Author'}</strong></p>
-
-      {#if book.description}
-        <p class="book-desc">{book.description}</p>
-      {/if}
-
-      <!-- Reading Progress -->
-      {#if progress}
-        <div class="progress-box">
-          <div class="progress-labels">
-            <span class="progress-title">Your Reading Progress</span>
-            <span class="progress-pct">{Math.round(progress.percentage)}% completed</span>
+<div class="ad-band ad-band--detail">
+  <div class="ad-band-inner">
+    <a href="/books" class="ad-back">Back to Books</a>
+    <header class="book-header">
+      <div class="book-cover-box">
+        {#if book.coverImageUrl}
+          <img src={book.coverImageUrl} alt={book.title} class="book-cover" />
+        {:else}
+          <div class="book-cover-placeholder">
+            <span>{book.title}</span>
           </div>
-          <div class="progress-bar-track" role="progressbar" aria-valuenow={Math.round(progress.percentage)} aria-valuemin="0" aria-valuemax="100">
-            <div class="progress-bar-fill" style="width: {progress.percentage}%"></div>
-          </div>
-        </div>
-      {/if}
+        {/if}
+      </div>
 
-      <!-- Actions -->
-      <div class="book-actions">
-        {#if chapters.length > 0}
-          <a
-            href="/books/{book.slug || book.id}/read/{resumeChapterId}"
-            class="read-cta-btn"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-            </svg>
-            <span>{progress ? `Continue Reading (Ch. ${resumeChapterNum})` : 'Start Reading'}</span>
-          </a>
+      <div class="book-info">
+        {#if book.genre}
+          <span class="genre-pill">{book.genre}</span>
         {/if}
 
-        <div class="social-row">
-          <SaveButton
-            contentId={book.id}
-            contentType="Book"
-            isSaved={book.isSaved || false}
-          />
-          <ShareButton
-            title={book.title}
-            url="https://w1.com/books/{book.slug || book.id}"
-          />
+        <h1 class="book-title">{book.title}</h1>
+        <p class="book-author">By <strong>{book.author || book.creator?.displayName || 'Arabic Diraco Author'}</strong></p>
+
+        {#if book.description}
+          <p class="book-desc">{book.description}</p>
+        {/if}
+
+        <!-- Reading Progress -->
+        {#if progress}
+          <div class="progress-box">
+            <div class="progress-labels">
+              <span class="progress-title">Your Reading Progress</span>
+              <span class="progress-pct">{Math.round(progress.percentage)}% completed</span>
+            </div>
+            <div class="progress-bar-track" role="progressbar" aria-valuenow={Math.round(progress.percentage)} aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar-fill" style="width: {progress.percentage}%"></div>
+            </div>
+          </div>
+        {/if}
+
+        <!-- Actions -->
+        <div class="book-actions">
+          {#if chapters.length > 0}
+            <a
+              href="/books/{book.slug || book.id}/read/{resumeChapterId}"
+              class="read-cta-btn"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+              <span>{progress ? `Continue Reading (Ch. ${resumeChapterNum})` : 'Start Reading'}</span>
+            </a>
+          {/if}
+
+          <div class="social-row">
+            <SaveButton
+              contentId={book.id}
+              contentType="Book"
+              isSaved={book.isSaved || false}
+            />
+            <ShareButton
+              title={book.title}
+              url="https://diraco.com/books/{book.slug || book.id}"
+            />
+          </div>
         </div>
       </div>
-    </div>
-  </header>
+    </header>
+  </div>
+</div>
 
+<div class="container book-details-page">
   <!-- Table of Contents -->
   <section class="toc-section" aria-labelledby="toc-heading">
     <h2 id="toc-heading" class="toc-heading">Table of Contents ({chapters.length} Chapters)</h2>
@@ -137,23 +132,6 @@
     max-width: 860px;
     padding-top: 1.5rem;
     padding-bottom: 5rem;
-  }
-
-  .breadcrumbs {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.8125rem;
-    color: var(--text-muted);
-    margin-bottom: 1.5rem;
-  }
-
-  .breadcrumbs a:hover {
-    color: var(--accent);
-  }
-
-  .sep {
-    color: var(--border-color);
   }
 
   .book-header {
@@ -263,7 +241,7 @@
 
   .progress-bar-track {
     height: 6px;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-md);
     background: var(--border-color);
     overflow: hidden;
   }
@@ -271,7 +249,7 @@
   .progress-bar-fill {
     height: 100%;
     background: var(--accent);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-md);
     transition: width 0.3s ease;
   }
 
@@ -292,7 +270,7 @@
     color: #FFFFFF;
     font-weight: 700;
     font-size: 0.9375rem;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-md);
     transition: transform 0.15s ease, background 0.15s ease;
   }
 

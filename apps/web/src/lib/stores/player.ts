@@ -62,7 +62,7 @@ export function registerAudioElement(el: HTMLAudioElement) {
 
   if (browser) {
     // Restore persisted volume / speed preference
-    const savedVol = localStorage.getItem('w1_player_volume');
+    const savedVol = localStorage.getItem('arabicdiraco_player_volume');
     if (savedVol) {
       const vol = parseFloat(savedVol);
       if (!isNaN(vol)) {
@@ -71,7 +71,7 @@ export function registerAudioElement(el: HTMLAudioElement) {
       }
     }
 
-    const savedSpeed = localStorage.getItem('w1_player_speed');
+    const savedSpeed = localStorage.getItem('arabicdiraco_player_speed');
     if (savedSpeed) {
       const speed = parseFloat(savedSpeed);
       if (!isNaN(speed)) {
@@ -172,7 +172,7 @@ export const playbackController = {
     const clamped = Math.max(0, Math.min(1, vol));
     if (audioElement) audioElement.volume = clamped;
     playerStore.update(s => ({ ...s, volume: clamped, isMuted: clamped === 0 }));
-    if (browser) localStorage.setItem('w1_player_volume', clamped.toString());
+    if (browser) localStorage.setItem('arabicdiraco_player_volume', clamped.toString());
   },
 
   toggleMute() {
@@ -190,7 +190,7 @@ export const playbackController = {
   setPlaybackRate(rate: number) {
     if (audioElement) audioElement.playbackRate = rate;
     playerStore.update(s => ({ ...s, playbackRate: rate }));
-    if (browser) localStorage.setItem('w1_player_speed', rate.toString());
+    if (browser) localStorage.setItem('arabicdiraco_player_speed', rate.toString());
   },
 
   next() {
@@ -342,7 +342,7 @@ function updateMediaSession(track: PlayableTrack) {
     navigator.mediaSession.metadata = new MediaMetadata({
       title: track.title,
       artist: track.creator,
-      album: track.type === 'podcast' ? 'W1 Podcasts' : 'W1 Media',
+      album: track.type === 'podcast' ? 'Arabic Diraco Podcasts' : 'Arabic Diraco Media',
       artwork: track.artworkUrl
         ? [
             { src: track.artworkUrl, sizes: '96x96', type: 'image/png' },

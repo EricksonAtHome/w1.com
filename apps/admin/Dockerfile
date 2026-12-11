@@ -8,11 +8,11 @@ WORKDIR /app
 RUN corepack enable && corepack prepare pnpm@9.15.9 --activate
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-COPY packages/w1-sdk-typescript ./packages/w1-sdk-typescript
+COPY packages/arabicdiraco-sdk-typescript ./packages/arabicdiraco-sdk-typescript
 COPY apps/admin ./apps/admin
 
-RUN pnpm install --filter @w1/sdk... --filter @w1/admin...
-RUN pnpm -C packages/w1-sdk-typescript run build
+RUN pnpm install --filter @arabicdiraco/sdk... --filter @arabicdiraco/admin...
+RUN pnpm -C packages/arabicdiraco-sdk-typescript run build
 RUN pnpm -C apps/admin run build
 
 # ==============================================================================

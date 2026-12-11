@@ -1,9 +1,9 @@
-import type { W1Client, UserProfile } from '@w1/sdk';
+import type { ArabicDiracoClient, UserProfile } from '@arabicdiraco/sdk';
 
 declare global {
   namespace App {
     interface Locals {
-      w1: W1Client;
+      arabicdiraco: ArabicDiracoClient;
       user: UserProfile | null;
       accessToken?: string;
       siteSessionToken?: string;

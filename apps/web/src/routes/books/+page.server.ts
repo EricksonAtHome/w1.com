@@ -5,7 +5,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
   const genre = url.searchParams.get('genre') || undefined;
   const query = url.searchParams.get('q') || undefined;
 
-  const booksRes = await locals.w1.getBooks({
+  const booksRes = await locals.arabicdiraco.getBooks({
     page,
     pageSize: 18,
     genre,

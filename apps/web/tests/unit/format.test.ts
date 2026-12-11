@@ -66,7 +66,7 @@ describe('truncateText', () => {
 
   it('truncates and adds ellipsis when exceeding maxLength', () => {
     expect(truncateText('Hello World', 5)).toBe('Hello...');
-    expect(truncateText('Breaking news reporting across W1 network', 13)).toBe('Breaking news...');
+    expect(truncateText('Breaking news reporting across Arabic Diraco network', 13)).toBe('Breaking news...');
   });
 
   it('handles empty input gracefully', () => {

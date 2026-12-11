@@ -9,15 +9,15 @@
 ## 2. Diagnostics
 1. **Inspect Queue Statistics**:
    ```bash
-   curl -H "Authorization: Bearer <ADMIN_TOKEN>" https://api.w1.com/api/v1/admin/jobs/stats
+   curl -H "Authorization: Bearer <ADMIN_TOKEN>" https://api.diraco.com/api/v1/admin/jobs/stats
    ```
 2. **Inspect Dead-Letter Jobs**:
    ```bash
-   curl -H "Authorization: Bearer <ADMIN_TOKEN>" https://api.w1.com/api/v1/admin/jobs/dead-letter
+   curl -H "Authorization: Bearer <ADMIN_TOKEN>" https://api.diraco.com/api/v1/admin/jobs/dead-letter
    ```
 3. **Check Worker Logs**:
    ```bash
-   kubectl logs -l app=w1-api --tail=200 | grep "MediaProcessingBackgroundWorker"
+   kubectl logs -l app=arabicdiraco-api --tail=200 | grep "MediaProcessingBackgroundWorker"
    ```
 
 ## 3. Mitigation & Recovery
@@ -26,10 +26,10 @@
 2. **Retry Dead-Letter Jobs (After Fixing Cause)**:
    ```bash
    # Retry individual failed job with high priority
-   curl -X POST -H "Authorization: Bearer <ADMIN_TOKEN>" https://api.w1.com/api/v1/admin/jobs/{jobId}/retry
+   curl -X POST -H "Authorization: Bearer <ADMIN_TOKEN>" https://api.diraco.com/api/v1/admin/jobs/{jobId}/retry
    ```
 3. **Scale Worker Processing Capacity**:
    - Increase replica count of worker containers:
      ```bash
-     kubectl scale deployment w1-worker -n production --replicas=8
+     kubectl scale deployment arabicdiraco-worker -n production --replicas=8
      ```

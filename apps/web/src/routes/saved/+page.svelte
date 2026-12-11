@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { itemHref } from '$lib/home/sectionPresentation';
   import { enhance } from '$app/forms';
   import SeoHead from '$components/common/SeoHead.svelte';
   import EmptyState from '$components/common/EmptyState.svelte';
@@ -16,29 +17,32 @@
 </script>
 
 <SeoHead
-  title="Saved Content & Bookmarks — W1"
+  title="Saved Content & Bookmarks — Arabic Diraco"
   description="Access your saved articles, episodes, and books."
   noIndex={true}
 />
 
-<div class="container saved-page">
-  <header class="page-header">
-    <h1 class="page-title">Saved Content</h1>
-    <p class="page-subtitle">Your personal archive of stories, episodes, and books saved for later.</p>
+<div class="ad-band">
+  <div class="ad-band-inner">
+    <h1 class="ad-title">Saved Content</h1>
+    <p class="ad-subtitle">Your personal archive of stories, episodes, and books saved for later.</p>
 
     <!-- Type Pills -->
-    <nav class="type-pills" aria-label="Filter saved content by type">
+    <nav class="ad-chips" aria-label="Filter saved content by type">
       {#each typeOptions as opt}
         <a
           href="/saved{opt.value ? `?type=${opt.value}` : ''}"
-          class="pill"
+          class="ad-chip"
           class:active={(!data.selectedType && !opt.value) || (data.selectedType === opt.value)}
         >
           {opt.label}
         </a>
       {/each}
     </nav>
-  </header>
+  </div>
+</div>
+
+<div class="container saved-page">
 
   {#if data.savedItems && data.savedItems.length > 0}
     <div class="saved-grid">
@@ -47,7 +51,7 @@
           <div class="card-main">
             <span class="type-badge">{item.contentType}</span>
             <h2 class="card-title">
-              <a href="/{item.contentType.toLowerCase()}s/{item.contentId}">{item.title}</a>
+              <a href={itemHref({ type: item.contentType, id: item.slug || item.contentId })}>{item.title}</a>
             </h2>
             {#if item.author}
               <p class="card-author">{item.author}</p>
@@ -82,59 +86,6 @@
   .saved-page {
     padding-top: 2rem;
     padding-bottom: 5rem;
-  }
-
-  .page-header {
-    margin-bottom: 2.5rem;
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 1.5rem;
-  }
-
-  .page-title {
-    font-size: 2.5rem;
-    font-weight: 900;
-    letter-spacing: -0.03em;
-    color: var(--text-primary);
-  }
-
-  .page-subtitle {
-    font-size: 1.125rem;
-    color: var(--text-secondary);
-    margin-top: 0.5rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .type-pills {
-    display: flex;
-    gap: 0.5rem;
-    overflow-x: auto;
-    padding-bottom: 0.5rem;
-    scrollbar-width: none;
-  }
-
-  .type-pills::-webkit-scrollbar {
-    display: none;
-  }
-
-  .pill {
-    padding: 0.4rem 1rem;
-    border-radius: var(--radius-full);
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--text-secondary);
-    background: var(--bg-secondary);
-    white-space: nowrap;
-    transition: all 0.15s ease;
-  }
-
-  .pill:hover {
-    color: var(--text-primary);
-    background: var(--bg-tertiary);
-  }
-
-  .pill.active {
-    background: var(--text-primary);
-    color: var(--bg-primary);
   }
 
   .saved-grid {

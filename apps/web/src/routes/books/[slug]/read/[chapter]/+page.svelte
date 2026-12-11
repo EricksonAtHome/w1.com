@@ -20,13 +20,13 @@
 
   onMount(() => {
     // Restore reading preferences
-    const savedSize = localStorage.getItem('w1_reader_size');
+    const savedSize = localStorage.getItem('arabicdiraco_reader_size');
     if (savedSize) fontSize = savedSize as any;
 
-    const savedWidth = localStorage.getItem('w1_reader_width');
+    const savedWidth = localStorage.getItem('arabicdiraco_reader_width');
     if (savedWidth) readerWidth = savedWidth as any;
 
-    const savedTheme = localStorage.getItem('w1_reader_theme');
+    const savedTheme = localStorage.getItem('arabicdiraco_reader_theme');
     if (savedTheme) readerTheme = savedTheme as any;
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -67,22 +67,22 @@
 
   function setFontSize(size: typeof fontSize) {
     fontSize = size;
-    localStorage.setItem('w1_reader_size', size);
+    localStorage.setItem('arabicdiraco_reader_size', size);
   }
 
   function setReaderWidth(w: typeof readerWidth) {
     readerWidth = w;
-    localStorage.setItem('w1_reader_width', w);
+    localStorage.setItem('arabicdiraco_reader_width', w);
   }
 
   function setReaderTheme(t: typeof readerTheme) {
     readerTheme = t;
-    localStorage.setItem('w1_reader_theme', t);
+    localStorage.setItem('arabicdiraco_reader_theme', t);
   }
 </script>
 
 <SeoHead
-  title="{chapter.title} — {book.title} | W1 Reader"
+  title="{chapter.title} — {book.title} | Arabic Diraco Reader"
   description="Read Chapter {chapter.chapterNumber}: {chapter.title} of {book.title} by {book.author}."
   noIndex={true}
 />
@@ -324,6 +324,29 @@
     text-overflow: ellipsis;
   }
 
+  /* Mobile: book title on its own line, controls underneath */
+  @media (max-width: 640px) {
+    .reader-header {
+      padding: 0.625rem 1.25rem;
+    }
+
+    .header-inner {
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .header-left {
+      flex: 1 1 100%;
+      min-width: 0;
+    }
+
+    .reader-controls {
+      flex: 1 1 100%;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.85rem;
+    }
+  }
+
   .reader-controls {
     display: flex;
     align-items: center;
@@ -396,7 +419,7 @@
     display: flex;
     align-items: center;
     border: 1px solid var(--border-color);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-md);
     overflow: hidden;
   }
 
@@ -409,8 +432,8 @@
   }
 
   .btn-toggle.active {
-    background: var(--text-primary);
-    color: var(--bg-primary);
+    background: var(--ad-palm);
+    color: #ffffff;
   }
 
   .theme-toggle {

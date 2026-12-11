@@ -1,4 +1,4 @@
-# W1.com — Complete API Inventory (Steps 2–7)
+# Arabic Diraco — Complete API Inventory (Steps 2–7)
 
 All endpoints adhere to `/api/v1/` prefix unless designated as root infrastructure probes.
 

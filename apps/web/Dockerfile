@@ -11,11 +11,13 @@ RUN corepack enable && corepack prepare pnpm@9.15.9 --activate
 RUN printf 'node-linker=hoisted\n' > .npmrc
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-COPY packages/w1-sdk-typescript ./packages/w1-sdk-typescript
+COPY packages/arabicdiraco-sdk-typescript ./packages/arabicdiraco-sdk-typescript
+COPY packages/prysel-sso ./packages/prysel-sso
 COPY apps/web ./apps/web
 
-RUN pnpm install --filter @w1/sdk... --filter @w1/web...
-RUN pnpm -C packages/w1-sdk-typescript run build
+RUN pnpm install --filter @arabicdiraco/sdk... --filter @prysel/sso... --filter @arabicdiraco/web...
+RUN pnpm -C packages/arabicdiraco-sdk-typescript run build
+RUN pnpm -C packages/prysel-sso run build
 RUN pnpm -C apps/web run build
 
 # ==============================================================================
@@ -32,7 +34,8 @@ ENV HOST=0.0.0.0
 COPY --from=builder --chown=node:node /app/apps/web/build ./build
 COPY --from=builder --chown=node:node /app/apps/web/package.json ./package.json
 COPY --from=builder --chown=node:node /app/node_modules ./node_modules
-COPY --from=builder --chown=node:node /app/packages/w1-sdk-typescript ./packages/w1-sdk-typescript
+COPY --from=builder --chown=node:node /app/packages/arabicdiraco-sdk-typescript ./packages/arabicdiraco-sdk-typescript
+COPY --from=builder --chown=node:node /app/packages/prysel-sso ./packages/prysel-sso
 
 USER node
 

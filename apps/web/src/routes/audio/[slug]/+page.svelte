@@ -25,7 +25,7 @@
       playbackController.playTrack({
         id: track.id,
         title: track.title,
-        creator: track.artist || track.creator?.displayName || 'W1 Artist',
+        creator: track.artist || track.creator?.displayName || 'Arabic Diraco Artist',
         artworkUrl: track.coverImageUrl,
         streamUrl: track.streamUrl || `/api/v1/audio/${track.id}/stream`,
         type: 'audio',
@@ -36,94 +36,87 @@
 </script>
 
 <SeoHead
-  title="{track.title} — {track.artist || 'W1 Audio'}"
-  description="{track.title} by {track.artist || 'W1 Artist'}. Stream in studio-quality sound on W1."
+  title="{track.title} — {track.artist || 'Arabic Diraco Audio'}"
+  description="{track.title} by {track.artist || 'Arabic Diraco Artist'}. Stream in studio-quality sound on Arabic Diraco."
   image={track.coverImageUrl}
   type="music.song"
 />
 
-<div class="container track-page">
-  <!-- Breadcrumbs -->
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <a href="/">Home</a>
-    <span class="sep">/</span>
-    <a href="/audio">Audio</a>
-    {#if track.genre}
-      <span class="sep">/</span>
-      <a href="/audio?genre={track.genre}">{track.genre}</a>
-    {/if}
-  </nav>
-
-  <!-- Track Hero Header -->
-  <header class="track-hero">
-    <div class="track-art-box">
-      <img
-        src={track.coverImageUrl || '/favicon.svg'}
-        alt={track.title}
-        class="track-art"
-      />
-    </div>
-
-    <div class="track-meta-content">
-      {#if track.genre}
-        <span class="track-genre">{track.genre}</span>
-      {/if}
-
-      <h1 class="track-title">{track.title}</h1>
-
-      <p class="track-artist">
-        by <strong>{track.artist || track.creator?.displayName || 'W1 Artist'}</strong>
-      </p>
-
-      <div class="track-stats">
-        <span>{formatDuration(track.durationSeconds)} duration</span>
-        {#if track.playCount}
-          <span>• {track.playCount.toLocaleString()} plays</span>
-        {/if}
+<div class="ad-band ad-band--detail">
+  <div class="ad-band-inner">
+    <a href="/audio" class="ad-back">Back to Audio</a>
+    <header class="track-hero">
+      <div class="track-art-box">
+        <img
+          src={track.coverImageUrl || '/favicon.svg'}
+          alt={track.title}
+          class="track-art"
+        />
       </div>
 
-      <div class="action-row">
-        <button
-          type="button"
-          class="play-track-btn"
-          on:click={handlePlay}
-          aria-label={isPlaying ? 'Pause track' : 'Play track'}
-        >
-          {#if isPlaying}
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-              <rect x="6" y="4" width="4" height="16" />
-              <rect x="14" y="4" width="4" height="16" />
-            </svg>
-            <span>Pause</span>
-          {:else}
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-              <polygon points="5 3 19 12 5 21 5 3" />
-            </svg>
-            <span>Play Track</span>
-          {/if}
-        </button>
+      <div class="track-meta-content">
+        {#if track.genre}
+          <span class="track-genre">{track.genre}</span>
+        {/if}
 
-        <div class="social-bar">
-          <LikeButton
-            contentId={track.id}
-            contentType="AudioTrack"
-            count={track.likeCount || 0}
-            isLiked={track.isLiked || false}
-          />
-          <SaveButton
-            contentId={track.id}
-            contentType="AudioTrack"
-            isSaved={track.isSaved || false}
-          />
-          <ShareButton
-            title={track.title}
-            url="https://w1.com/audio/{track.id}"
-          />
+        <h1 class="track-title">{track.title}</h1>
+
+        <p class="track-artist">
+          by <strong>{track.artist || track.creator?.displayName || 'Arabic Diraco Artist'}</strong>
+        </p>
+
+        <div class="track-stats">
+          <span>{formatDuration(track.durationSeconds)} duration</span>
+          {#if track.playCount}
+            <span>• {track.playCount.toLocaleString()} plays</span>
+          {/if}
+        </div>
+
+        <div class="action-row">
+          <button
+            type="button"
+            class="play-track-btn"
+            on:click={handlePlay}
+            aria-label={isPlaying ? 'Pause track' : 'Play track'}
+          >
+            {#if isPlaying}
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="4" width="4" height="16" />
+                <rect x="14" y="4" width="4" height="16" />
+              </svg>
+              <span>Pause</span>
+            {:else}
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+              <span>Play Track</span>
+            {/if}
+          </button>
+
+          <div class="social-bar">
+            <LikeButton
+              contentId={track.id}
+              contentType="AudioTrack"
+              count={track.likeCount || 0}
+              isLiked={track.isLiked || false}
+            />
+            <SaveButton
+              contentId={track.id}
+              contentType="AudioTrack"
+              isSaved={track.isSaved || false}
+            />
+            <ShareButton
+              title={track.title}
+              url="https://diraco.com/audio/{track.id}"
+            />
+          </div>
         </div>
       </div>
-    </div>
-  </header>
+    </header>
+  </div>
+</div>
 
+<div class="container track-page">
   <!-- Track Description / Liner Notes -->
   {#if track.description}
     <section class="description-section">
@@ -145,23 +138,6 @@
     max-width: 860px;
     padding-top: 1.5rem;
     padding-bottom: 5rem;
-  }
-
-  .breadcrumbs {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.8125rem;
-    color: var(--text-muted);
-    margin-bottom: 1.5rem;
-  }
-
-  .breadcrumbs a:hover {
-    color: var(--accent);
-  }
-
-  .sep {
-    color: var(--border-color);
   }
 
   .track-hero {
@@ -197,6 +173,18 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  /* Phones: large square cover in the middle, like a music app */
+  @media (max-width: 639px) {
+    .track-art-box {
+      width: min(78vw, 300px);
+      height: auto;
+      aspect-ratio: 1;
+      margin: 0.5rem auto 0;
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(16, 18, 24, 0.22), 0 2px 6px rgba(16, 18, 24, 0.12);
+    }
   }
 
   .track-meta-content {
@@ -252,7 +240,7 @@
     color: #FFFFFF;
     font-weight: 700;
     font-size: 0.9375rem;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-md);
     transition: transform 0.15s ease, background 0.15s ease;
   }
 

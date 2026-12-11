@@ -3,7 +3,7 @@
 ### Request
 ```http
 GET /api/v1/creators/me/export HTTP/1.1
-Host: api.w1.com
+Host: api.diraco.com
 Authorization: Bearer <creator_jwt>
 ```
 

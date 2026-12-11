@@ -3,7 +3,7 @@
 ### Request
 ```http
 GET /api/v1/status HTTP/1.1
-Host: api.w1.com
+Host: api.diraco.com
 ```
 
 ### Response

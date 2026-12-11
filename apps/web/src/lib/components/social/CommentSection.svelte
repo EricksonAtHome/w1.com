@@ -1,6 +1,7 @@
 <script lang="ts">
+  import { page } from '$app/stores';
   import { getBrowserClient } from '$lib/api';
-  import type { ArticleComment, ContentType } from '@w1/sdk';
+  import type { ArticleComment, ContentType } from '@arabicdiraco/sdk';
 
   export let contentId: string;
   export let contentType: ContentType = 'Article';
@@ -10,6 +11,10 @@
   let isSubmitting = false;
   let replyToId: string | null = null;
   let replyText = '';
+
+  // only signed-in readers can write; everyone can read
+  $: signedIn = Boolean($page.data.user);
+  $: loginHref = `/login?redirectTo=${encodeURIComponent($page.url.pathname + '#comments')}`;
 
   async function handleSubmitComment(e: Event) {
     e.preventDefault();
@@ -75,7 +80,8 @@
 <section class="comment-section" aria-label="Comments Discussion">
   <h3 class="section-title">Comments ({comments.length})</h3>
 
-  <!-- New Comment Form -->
+  <!-- New Comment Form (signed-in readers only) -->
+  {#if signedIn}
   <form class="comment-form" on:submit={handleSubmitComment}>
     <textarea
       bind:value={newCommentText}
@@ -91,6 +97,15 @@
       </button>
     </div>
   </form>
+  {:else}
+    <div class="comment-login">
+      <p class="comment-login-text">Log in to join the conversation.</p>
+      <div class="comment-login-actions">
+        <a class="submit-btn" href={loginHref} data-sveltekit-reload>Log in</a>
+        <a class="cancel-btn" href="/register?redirectTo={encodeURIComponent($page.url.pathname)}" data-sveltekit-reload>Become a member</a>
+      </div>
+    </div>
+  {/if}
 
   <!-- Comments List -->
   <div class="comments-list">
@@ -115,6 +130,7 @@
 
           <p class="comment-text">{comment.text}</p>
 
+          {#if signedIn}
           <div class="comment-actions">
             <button
               type="button"
@@ -124,9 +140,10 @@
               Reply
             </button>
           </div>
+          {/if}
 
           <!-- Reply Box -->
-          {#if replyToId === comment.id}
+          {#if signedIn && replyToId === comment.id}
             <div class="reply-form">
               <textarea
                 bind:value={replyText}
@@ -187,6 +204,35 @@
     font-weight: 700;
     color: var(--text-primary);
     margin-bottom: 1.5rem;
+  }
+
+  .comment-login {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    background: var(--ad-band);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .comment-login-text {
+    margin: 0;
+    font-weight: 600;
+    color: var(--ad-navy);
+  }
+
+  .comment-login-actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .comment-login-actions a {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
   }
 
   .comment-form {

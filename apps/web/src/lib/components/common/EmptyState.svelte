@@ -35,9 +35,9 @@
     justify-content: center;
     padding: 3.5rem 1.5rem;
     text-align: center;
-    background: var(--bg-secondary);
-    border: 1px dashed var(--border-color);
-    border-radius: var(--radius-lg);
+    background: #ffffff;
+    border: 1px solid var(--ad-line);
+    border-radius: 12px;
     margin: 1.5rem 0;
   }
 
@@ -45,8 +45,8 @@
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background: var(--bg-tertiary);
-    color: var(--text-muted);
+    background: var(--ad-icon-bg);
+    color: var(--ad-palm);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -74,6 +74,8 @@
     padding: 0.5rem 1.25rem;
     font-size: 0.875rem;
     font-weight: 600;
+    min-height: 3rem;
+    justify-content: center;
     background: var(--accent);
     color: #FFFFFF;
     border-radius: var(--radius-md);

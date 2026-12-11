@@ -3,7 +3,7 @@ import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
   try {
-    const playlist = await locals.w1.getPlaylistById(params.id);
+    const playlist = await locals.arabicdiraco.getPlaylistById(params.id);
     if (!playlist) {
       throw error(404, { message: 'Playlist not found', code: 'NOT_FOUND' } as any);
     }
@@ -28,7 +28,7 @@ export const actions: Actions = {
     }
 
     try {
-      await locals.w1.removePlaylistItem(params.id, itemId);
+      await locals.arabicdiraco.removePlaylistItem(params.id, itemId);
       return { success: true };
     } catch {
       return fail(500, { error: 'Failed to remove item from playlist' });

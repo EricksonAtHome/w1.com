@@ -3,7 +3,7 @@
   import MediaCard from '$components/media/MediaCard.svelte';
   import EmptyState from '$components/common/EmptyState.svelte';
   import { playbackController } from '$lib/stores/player';
-  import type { AudioTrack } from '@w1/sdk';
+  import type { AudioTrack } from '@arabicdiraco/sdk';
 
   export let data;
 
@@ -24,7 +24,7 @@
     const queue = data.tracks.map(t => ({
       id: t.id,
       title: t.title,
-      creator: t.artist || t.creator?.displayName || 'W1 Artist',
+      creator: t.artist || t.creator?.displayName || 'Arabic Diraco Artist',
       artworkUrl: t.coverImageUrl,
       streamUrl: t.streamUrl || `/api/v1/audio/${t.id}/stream`,
       type: 'audio' as const,
@@ -36,16 +36,16 @@
 </script>
 
 <SeoHead
-  title="High-Fidelity Audio & Music — W1"
-  description="Stream studio-master audio tracks, ambient soundscapes, orchestral works, and independent music on W1."
+  title="High-Fidelity Audio & Music — Arabic Diraco"
+  description="Stream studio-master audio tracks, ambient soundscapes, orchestral works, and independent music on Arabic Diraco."
 />
 
-<div class="container audio-page">
-  <header class="page-header">
+<div class="ad-band">
+  <div class="ad-band-inner">
     <div class="header-main">
       <div>
-        <h1 class="page-title">Audio & Music</h1>
-        <p class="page-subtitle">Studio-quality audio, soundtracks, and independent productions delivered in uncompressed high-fidelity.</p>
+        <h1 class="ad-title">Audio & Music</h1>
+        <p class="ad-subtitle">Studio-quality audio, soundtracks, and independent productions delivered in uncompressed high-fidelity.</p>
       </div>
 
       {#if data.tracks && data.tracks.length > 0}
@@ -59,18 +59,21 @@
     </div>
 
     <!-- Genre Filter Pills -->
-    <nav class="category-pills" aria-label="Audio Genres">
+    <nav class="ad-chips" aria-label="Audio Genres">
       {#each genres as g}
         <a
           href={g.href}
-          class="cat-pill"
+          class="ad-chip"
           class:active={(!data.selectedGenre && g.href === '/audio') || (data.selectedGenre && g.href.includes(data.selectedGenre))}
         >
           {g.name}
         </a>
       {/each}
     </nav>
-  </header>
+  </div>
+</div>
+
+<div class="container audio-page">
 
   {#if data.tracks && data.tracks.length > 0}
     <div class="tracks-grid">
@@ -78,7 +81,7 @@
         <MediaCard
           id={track.id}
           title={track.title}
-          creator={track.artist || track.creator?.displayName || 'W1 Artist'}
+          creator={track.artist || track.creator?.displayName || 'Arabic Diraco Artist'}
           artworkUrl={track.coverImageUrl}
           type="audio"
           href="/audio/{track.id}"
@@ -117,12 +120,6 @@
     padding-bottom: 4rem;
   }
 
-  .page-header {
-    margin-bottom: 2.5rem;
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 1.5rem;
-  }
-
   .header-main {
     display: flex;
     justify-content: space-between;
@@ -132,26 +129,12 @@
     margin-bottom: 1.5rem;
   }
 
-  .page-title {
-    font-size: 2.5rem;
-    font-weight: 900;
-    letter-spacing: -0.03em;
-    color: var(--text-primary);
-  }
-
-  .page-subtitle {
-    font-size: 1.125rem;
-    color: var(--text-secondary);
-    margin-top: 0.5rem;
-    max-width: 720px;
-  }
-
   .play-all-btn {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     padding: 0.65rem 1.4rem;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-md);
     background: var(--accent);
     color: #FFFFFF;
     font-weight: 700;
@@ -161,39 +144,6 @@
 
   .play-all-btn:hover {
     transform: scale(1.03);
-  }
-
-  .category-pills {
-    display: flex;
-    gap: 0.5rem;
-    overflow-x: auto;
-    padding-bottom: 0.5rem;
-    scrollbar-width: none;
-  }
-
-  .category-pills::-webkit-scrollbar {
-    display: none;
-  }
-
-  .cat-pill {
-    padding: 0.4rem 1rem;
-    border-radius: var(--radius-full);
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--text-secondary);
-    background: var(--bg-secondary);
-    white-space: nowrap;
-    transition: all 0.15s ease;
-  }
-
-  .cat-pill:hover {
-    color: var(--text-primary);
-    background: var(--bg-tertiary);
-  }
-
-  .cat-pill.active {
-    background: var(--text-primary);
-    color: var(--bg-primary);
   }
 
   .tracks-grid {

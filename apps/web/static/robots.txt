@@ -4,4 +4,4 @@ Disallow: /api/
 Disallow: /settings/
 Disallow: /profile/
 
-Sitemap: https://w1.com/sitemap.xml
+Sitemap: https://diraco.com/sitemap.xml

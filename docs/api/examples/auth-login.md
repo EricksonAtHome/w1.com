@@ -3,12 +3,12 @@
 ### Request
 ```http
 POST /api/v1/auth/login HTTP/1.1
-Host: api.w1.com
+Host: api.diraco.com
 Content-Type: application/json
 
 {
-  "email": "listener@w1.com",
-  "password": "W1Platform2025!"
+  "email": "listener@diraco.com",
+  "password": "ArabicDiracoPlatform2025!"
 }
 ```
 
@@ -23,7 +23,7 @@ Content-Type: application/json
   "expiresAtUtc": "2026-09-12T17:15:00Z",
   "user": {
     "id": "21ec2020-3aea-4069-a2dd-08002b30309d",
-    "email": "listener@w1.com",
+    "email": "listener@diraco.com",
     "displayName": "David Miller",
     "role": "User"
   }

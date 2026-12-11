@@ -1,5 +1,5 @@
 # =============================================================================
-# W1.com Platform — Full Stack Docker Compose
+# Arabic Diraco Platform — Full Stack Docker Compose
 # Services: PostgreSQL · Redis · MinIO · .NET API · SvelteKit Web · Nuxt Admin
 #
 # Start everything:  docker compose up --build
@@ -14,42 +14,42 @@ services:
   # ---------------------------------------------------------------------------
   db:
     image: postgres:16-alpine
-    container_name: w1_postgres
+    container_name: arabicdiraco_postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-w1_db}
-      POSTGRES_USER: ${POSTGRES_USER:-w1_user}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-w1_secure_password_2026!}
+      POSTGRES_DB: ${POSTGRES_DB:-arabicdiraco_db}
+      POSTGRES_USER: ${POSTGRES_USER:-arabicdiraco_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-arabicdiraco_secure_password_2026!}
     ports:
       - "5432:5432"
     volumes:
-      - w1_postgres_data:/var/lib/postgresql/data
+      - arabicdiraco_postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U w1_user -d w1_db"]
+      test: ["CMD-SHELL", "pg_isready -U arabicdiraco_user -d arabicdiraco_db"]
       interval: 10s
       timeout: 5s
       retries: 5
     networks:
-      - w1_network
+      - arabicdiraco_network
 
   # ---------------------------------------------------------------------------
   # Infrastructure: Redis 7
   # ---------------------------------------------------------------------------
   redis:
     image: redis:7-alpine
-    container_name: w1_redis
+    container_name: arabicdiraco_redis
     restart: unless-stopped
     ports:
       - "6379:6379"
     volumes:
-      - w1_redis_data:/data
+      - arabicdiraco_redis_data:/data
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
       timeout: 5s
       retries: 5
     networks:
-      - w1_network
+      - arabicdiraco_network
 
   # ---------------------------------------------------------------------------
   # Infrastructure: MinIO (S3-compatible object storage)
@@ -57,7 +57,7 @@ services:
   # ---------------------------------------------------------------------------
   minio:
     image: minio/minio:latest
-    container_name: w1_minio
+    container_name: arabicdiraco_minio
     restart: unless-stopped
     command: server /data --console-address ":9001"
     environment:
@@ -67,14 +67,14 @@ services:
       - "9000:9000"   # S3 API
       - "9001:9001"   # MinIO Console
     volumes:
-      - w1_minio_data:/data
+      - arabicdiraco_minio_data:/data
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
       interval: 10s
       timeout: 5s
       retries: 5
     networks:
-      - w1_network
+      - arabicdiraco_network
 
   # ---------------------------------------------------------------------------
   # Backend: ASP.NET Core 9 API
@@ -82,13 +82,13 @@ services:
   # Health:  http://localhost:5000/health/live
   # ---------------------------------------------------------------------------
   api:
-    image: ericksonholding/w1.com:latest
+    image: ericksonholding/arabicdiraco-api:latest
     build:
       context: .
       dockerfile: Dockerfile
       args:
         BUILD_VERSION: ${IMAGE_VERSION:-latest}
-    container_name: w1_api
+    container_name: arabicdiraco_api
     restart: unless-stopped
     ports:
       - "5000:5000"
@@ -97,16 +97,16 @@ services:
       ASPNETCORE_URLS: http://+:5000
       AllowedHosts: "*"
       # Database — Neon or local Postgres. Set DATABASE_URL in .env to use Neon.
-      ConnectionStrings__DefaultConnection: ${DATABASE_URL:-Host=db;Port=5432;Database=w1_db;Username=w1_user;Password=w1_secure_password_2026!}
+      ConnectionStrings__DefaultConnection: ${DATABASE_URL:-Host=db;Port=5432;Database=arabicdiraco_db;Username=arabicdiraco_user;Password=arabicdiraco_secure_password_2026!}
       ConnectionStrings__Redis: "redis:6379"
       # JWT — must be >= 32 chars and must not contain SuperSecret / DevSecret
       Jwt__Secret: "${JWT_SECRET:-LocalDockerComposeJwtSigningKey-MustBeRotatedForProduction-2026}"
-      Jwt__Issuer: "${JWT_ISSUER:-https://w1.com}"
-      Jwt__Audience: "${JWT_AUDIENCE:-https://w1.com}"
+      Jwt__Issuer: "${JWT_ISSUER:-https://diraco.com}"
+      Jwt__Audience: "${JWT_AUDIENCE:-https://diraco.com}"
       Jwt__AccessTokenMinutes: "60"
       # Storage (MinIO / S3)
       Storage__Provider: "S3"
-      Storage__Bucket: "${STORAGE_BUCKET:-w1-media}"
+      Storage__Bucket: "${STORAGE_BUCKET:-arabicdiraco-media}"
       Storage__Endpoint: "http://minio:9000"
       Storage__AccessKey: "${STORAGE_ACCESS_KEY:-minioadmin}"
       Storage__SecretKey: "${STORAGE_SECRET_KEY:-minioadmin}"
@@ -134,21 +134,21 @@ services:
     security_opt:
       - no-new-privileges:true
     volumes:
-      - w1_media_data:/app/uploads
-      - w1_cms_data:/app/App_Data
+      - arabicdiraco_media_data:/app/uploads
+      - arabicdiraco_cms_data:/app/App_Data
     networks:
-      - w1_network
+      - arabicdiraco_network
 
   # ---------------------------------------------------------------------------
-  # Frontend: SvelteKit 2 Public Website (w1.com)
+  # Frontend: SvelteKit 2 Public Website (diraco.com)
   # URL: http://localhost:3000
   # ---------------------------------------------------------------------------
   web:
-    image: ericksonholding/w1-web:latest
+    image: ericksonholding/arabicdiraco-web:latest
     build:
       context: .
       dockerfile: apps/web/Dockerfile
-    container_name: w1_web
+    container_name: arabicdiraco_web
     restart: unless-stopped
     ports:
       - "3000:3000"
@@ -156,14 +156,29 @@ services:
       NODE_ENV: production
       PORT: "3000"
       # Public URL (used by browser) — points to exposed API port
-      PUBLIC_W1_API_URL: "http://localhost:5000"
+      PUBLIC_ARABICDIRACO_API_URL: "http://localhost:5000"
       # Internal URL (used by SSR server inside Docker network)
-      INTERNAL_W1_API_URL: "http://api:5000"
+      INTERNAL_ARABICDIRACO_API_URL: "http://api:5000"
       PUBLIC_SIGNALR_URL: "http://localhost:5000"
-      PUBLIC_CDN_BASE_URL: "http://localhost:9000/w1-media"
-      # Public-site users (Turso). CMS content stays on Neon via the API.
+      PUBLIC_CDN_BASE_URL: "http://localhost:9000/arabicdiraco-media"
+      PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-http://localhost:3000}
+      # Public origin for SvelteKit's form CSRF check (adapter-node)
+      ORIGIN: ${PUBLIC_SITE_URL:-http://localhost:3000}
+      # Central DIRACO authentication (ArabicDiraco.auth); the secret stays server-side.
+      AUTH_BASE_URL: ${AUTH_BASE_URL:-}
+      AUTH_API_URL: ${AUTH_API_URL:-}
+      AUTH_APP_ID: ${AUTH_APP_ID:-diraco-web}
+      AUTH_CLIENT_SECRET: ${AUTH_CLIENT_SECRET:-}
+      # Website sessions and website-only user data (Turso). CMS content stays on Neon via the API.
       TURSO_DATABASE_URL: ${TURSO_DATABASE_URL:-}
       TURSO_AUTH_TOKEN: ${TURSO_AUTH_TOKEN:-}
+      # Market data for /markets (server-side keys)
+      MASSIVE_API_KEY: ${MASSIVE_API_KEY:-}
+      COINGECKO_API_KEY: ${COINGECKO_API_KEY:-}
+      LUMA_API_KEY: ${LUMA_API_KEY:-}
+      LUMA_CITY: ${LUMA_CITY:-dubai}
+      MEETINGS_RADIUS_KM: ${MEETINGS_RADIUS_KM:-150}
+      PUBLIC_LOGODEV_KEY: ${PUBLIC_LOGODEV_KEY:-}
     depends_on:
       api:
         condition: service_healthy
@@ -174,18 +189,57 @@ services:
       retries: 3
       start_period: 15s
     networks:
-      - w1_network
+      - arabicdiraco_network
 
   # ---------------------------------------------------------------------------
-  # Backend CMS: Nuxt 4 Admin Platform (admin.w1.com)
+  # DIRACO corporate website (content from the ArabicDiraco CMS: Admin > Websites)
+  # URL: http://localhost:3002
+  # ---------------------------------------------------------------------------
+  diraco:
+    build:
+      context: .
+      dockerfile: apps/diraco/Dockerfile
+    container_name: arabicdiraco_diraco
+    restart: unless-stopped
+    ports:
+      - "3002:3002"
+    environment:
+      NODE_ENV: production
+      PORT: "3002"
+      PUBLIC_ARABICDIRACO_API_URL: "http://localhost:5000"
+      INTERNAL_ARABICDIRACO_API_URL: "http://api:5000"
+      DIRACO_SITE_KEY: "diraco"
+      PUBLIC_SITE_URL: ${DIRACO_PUBLIC_SITE_URL:-http://localhost:3002}
+      # Public origin for SvelteKit's form CSRF check (adapter-node)
+      ORIGIN: ${DIRACO_PUBLIC_SITE_URL:-http://localhost:3002}
+      # Central DIRACO authentication (ArabicDiraco.auth); secrets stay server-side.
+      AUTH_BASE_URL: ${AUTH_BASE_URL:-}
+      AUTH_API_URL: ${AUTH_API_URL:-}
+      AUTH_APP_ID: ${DIRACO_AUTH_APP_ID:-diraco-corporate}
+      AUTH_CLIENT_SECRET: ${DIRACO_AUTH_CLIENT_SECRET:-}
+      SESSION_SECRET: ${DIRACO_SESSION_SECRET:-}
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3002/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    networks:
+      - arabicdiraco_network
+
+  # ---------------------------------------------------------------------------
+  # Backend CMS: Nuxt 4 Admin Platform (admin.diraco.com)
   # URL: http://localhost:3001
   # ---------------------------------------------------------------------------
   admin:
-    image: ericksonholding/w1-admin:latest
+    image: ericksonholding/arabicdiraco-admin:latest
     build:
       context: .
       dockerfile: apps/admin/Dockerfile
-    container_name: w1_admin
+    container_name: arabicdiraco_admin
     restart: unless-stopped
     ports:
       - "3001:3001"
@@ -194,11 +248,11 @@ services:
       PORT: "3001"
       HOST: "0.0.0.0"
       # Public URL (used by browser)
-      NUXT_PUBLIC_W1_API_URL: "http://localhost:5000"
+      NUXT_PUBLIC_ARABICDIRACO_API_URL: "http://localhost:5000"
       # Internal URL (used by Nitro SSR inside Docker network)
-      INTERNAL_W1_API_URL: "http://api:5000"
-      NUXT_W1_INTERNAL_API_URL: "http://api:5000"
-      W1_API_URL: "http://api:5000"
+      INTERNAL_ARABICDIRACO_API_URL: "http://api:5000"
+      NUXT_ARABICDIRACO_INTERNAL_API_URL: "http://api:5000"
+      ARABICDIRACO_API_URL: "http://api:5000"
     depends_on:
       api:
         condition: service_healthy
@@ -209,21 +263,21 @@ services:
       retries: 3
       start_period: 15s
     networks:
-      - w1_network
+      - arabicdiraco_network
 
 # =============================================================================
 # Volumes
 # =============================================================================
 volumes:
-  w1_postgres_data:
-  w1_redis_data:
-  w1_media_data:
-  w1_minio_data:
-  w1_cms_data:
+  arabicdiraco_postgres_data:
+  arabicdiraco_redis_data:
+  arabicdiraco_media_data:
+  arabicdiraco_minio_data:
+  arabicdiraco_cms_data:
 
 # =============================================================================
 # Networks
 # =============================================================================
 networks:
-  w1_network:
+  arabicdiraco_network:
     driver: bridge

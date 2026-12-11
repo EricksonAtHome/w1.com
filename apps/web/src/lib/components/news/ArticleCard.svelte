@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Article } from '@w1/sdk';
+  import type { Article } from '@arabicdiraco/sdk';
 
   export let article: Article;
   export let layout: 'horizontal' | 'vertical' | 'compact' = 'vertical';

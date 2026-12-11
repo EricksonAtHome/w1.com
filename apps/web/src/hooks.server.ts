@@ -1,32 +1,43 @@
 import type { Handle } from '@sveltejs/kit';
-import { W1Client } from '@w1/sdk';
-import { getUserBySession } from '$lib/server/siteAuth';
+import { ArabicDiracoClient } from '@arabicdiraco/sdk';
+import { getSessionUser, SESSION_COOKIE } from '$lib/server/appSession';
+import { secureCookies } from '$lib/server/centralAuth';
 import { ensureSiteSchema, isTursoConfigured } from '$lib/server/turso';
+import { ensureProfile, withSiteProfile } from '$lib/server/siteProfile';
 
 export const handle: Handle = async ({ event, resolve }) => {
-  const apiUrl = process.env.INTERNAL_W1_API_URL || process.env.PUBLIC_W1_API_URL || 'http://localhost:5000';
+  const apiUrl = process.env.INTERNAL_ARABICDIRACO_API_URL || process.env.PUBLIC_ARABICDIRACO_API_URL || 'http://localhost:5000';
 
   if (isTursoConfigured()) {
     await ensureSiteSchema().catch(() => {
-      // Login will surface a configuration error if Turso is unreachable.
+      // Sign-in reports the problem if Turso is unreachable.
     });
   }
 
-  const w1 = new W1Client({
+  const arabicdiraco = new ArabicDiracoClient({
     baseUrl: apiUrl,
     customFetch: event.fetch
   });
 
-  event.locals.w1 = w1;
+  event.locals.arabicdiraco = arabicdiraco;
   event.locals.user = null;
   event.locals.accessToken = undefined;
-  event.locals.siteSessionToken = event.cookies.get('w1_site_session');
+  event.locals.siteSessionToken = event.cookies.get(SESSION_COOKIE);
+
+  // Sessions of the former local login are no longer valid; users sign in centrally.
+  if (event.cookies.get('arabicdiraco_site_session')) {
+    event.cookies.delete('arabicdiraco_site_session', { path: '/', secure: secureCookies() });
+  }
 
   if (event.locals.siteSessionToken) {
     try {
-      event.locals.user = await getUserBySession(event.locals.siteSessionToken);
-      if (!event.locals.user) {
-        event.cookies.delete('w1_site_session', { path: '/' });
+      event.locals.user = await getSessionUser(event.locals.siteSessionToken);
+      if (event.locals.user) {
+        // the site profile decides the username and name shown on this website
+        const profile = await ensureProfile(event.locals.user).catch(() => null);
+        event.locals.user = withSiteProfile(event.locals.user, profile);
+      } else {
+        event.cookies.delete(SESSION_COOKIE, { path: '/', secure: secureCookies() });
         event.locals.siteSessionToken = undefined;
       }
     } catch {

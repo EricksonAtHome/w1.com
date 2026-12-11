@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const client = useW1Client();
+const client = useArabicDiracoClient();
 
 const pendingVerifications = ref<any[]>([]);
 const isLoading = ref(true);

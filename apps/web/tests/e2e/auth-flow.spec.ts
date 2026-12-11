@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('W1 Authentication Flow', () => {
+test.describe('Arabic Diraco Authentication Flow', () => {
   test('renders login page with email and password fields', async ({ page }) => {
     await page.goto('/login');
     await expect(page).toHaveTitle(/Sign In/);

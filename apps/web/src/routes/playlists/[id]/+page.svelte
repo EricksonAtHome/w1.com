@@ -14,7 +14,7 @@
     const queue = (playlist.items || []).map(item => ({
       id: item.mediaId,
       title: item.title ?? 'Untitled',
-      creator: item.creator ?? 'W1 Artist',
+      creator: item.creator ?? 'Arabic Diraco Artist',
       artworkUrl: item.artworkUrl,
       streamUrl: item.streamUrl || `/api/v1/audio/${item.mediaId}/stream`,
       type: 'audio' as const,
@@ -26,50 +26,45 @@
 </script>
 
 <SeoHead
-  title="{playlist.title} — W1 Playlists"
-  description={playlist.description || `Listen to ${playlist.title} on W1.`}
+  title="{playlist.title} — Arabic Diraco Playlists"
+  description={playlist.description || `Listen to ${playlist.title} on Arabic Diraco.`}
   noIndex={true}
 />
 
+<div class="ad-band ad-band--detail">
+  <div class="ad-band-inner">
+    <a href="/playlists" class="ad-back">Back to Playlists</a>
+    <header class="playlist-header">
+      <div class="playlist-art">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+      </div>
+
+      <div class="playlist-meta">
+        <span class="playlist-type">{playlist.isPublic ? 'Public Playlist' : 'Private Playlist'}</span>
+        <h1 class="playlist-title">{playlist.title}</h1>
+        {#if playlist.description}
+          <p class="playlist-desc">{playlist.description}</p>
+        {/if}
+        <span class="item-count">{playlist.items?.length || 0} tracks</span>
+
+        {#if playlist.items && playlist.items.length > 0}
+          <div class="action-row">
+            <button type="button" class="btn-play-all" on:click={handlePlayAll}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              <span>Play All</span>
+            </button>
+          </div>
+        {/if}
+      </div>
+    </header>
+  </div>
+</div>
+
 <div class="container playlist-page">
-  <!-- Breadcrumbs -->
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <a href="/">Home</a>
-    <span class="sep">/</span>
-    <a href="/playlists">Playlists</a>
-    <span class="sep">/</span>
-    <span class="current">{playlist.title}</span>
-  </nav>
-
-  <!-- Playlist Hero -->
-  <header class="playlist-header">
-    <div class="playlist-art">
-      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-      </svg>
-    </div>
-
-    <div class="playlist-meta">
-      <span class="playlist-type">{playlist.isPublic ? 'Public Playlist' : 'Private Playlist'}</span>
-      <h1 class="playlist-title">{playlist.title}</h1>
-      {#if playlist.description}
-        <p class="playlist-desc">{playlist.description}</p>
-      {/if}
-      <span class="item-count">{playlist.items?.length || 0} tracks</span>
-
-      {#if playlist.items && playlist.items.length > 0}
-        <div class="action-row">
-          <button type="button" class="btn-play-all" on:click={handlePlayAll}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <polygon points="5 3 19 12 5 21 5 3"/>
-            </svg>
-            <span>Play All</span>
-          </button>
-        </div>
-      {/if}
-    </div>
-  </header>
-
   <!-- Playlist Items List -->
   {#if playlist.items && playlist.items.length > 0}
     <div class="items-list">
@@ -105,23 +100,6 @@
     max-width: 860px;
     padding-top: 1.5rem;
     padding-bottom: 5rem;
-  }
-
-  .breadcrumbs {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.8125rem;
-    color: var(--text-muted);
-    margin-bottom: 1.5rem;
-  }
-
-  .breadcrumbs a:hover {
-    color: var(--accent);
-  }
-
-  .sep {
-    color: var(--border-color);
   }
 
   .playlist-header {
@@ -191,7 +169,7 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.65rem 1.5rem;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-md);
     background: var(--accent);
     color: #FFFFFF;
     font-weight: 700;

@@ -10,7 +10,7 @@
    - For an affected user or admin:
      ```bash
      # User self-service or admin emergency invocation
-     curl -X POST -H "Authorization: Bearer <TOKEN>" https://api.w1.com/api/v1/users/me/security/revoke-all
+     curl -X POST -H "Authorization: Bearer <TOKEN>" https://api.diraco.com/api/v1/users/me/security/revoke-all
      ```
 2. **Block Offending IP Addresses at WAF**:
    ```bash

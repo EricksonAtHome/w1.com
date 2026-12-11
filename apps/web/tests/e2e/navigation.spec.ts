@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('W1 Platform Routing & Navigation', () => {
+test.describe('Arabic Diraco Platform Routing & Navigation', () => {
   test('navigates to News page and renders SEO tags', async ({ page }) => {
     await page.goto('/news');
     await expect(page).toHaveTitle(/News/);

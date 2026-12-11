@@ -22,7 +22,7 @@
 
 ## 3. Mitigation & Recovery
 1. **Graceful Fallback Mode**:
-   - The W1 application architecture treats Redis as a non-fatal cache. When Redis is down, services transparently fall back to direct database reads with local in-memory fallback.
+   - The Arabic Diraco application architecture treats Redis as a non-fatal cache. When Redis is down, services transparently fall back to direct database reads with local in-memory fallback.
 2. **Clear Stale or Large Cache Keys**:
    ```bash
    # Flush cache database if poisoned (DB 0 is cache, avoid flushing session db if separate)

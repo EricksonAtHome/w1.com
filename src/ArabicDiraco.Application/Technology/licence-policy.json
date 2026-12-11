@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "description": "Which open-source licences DIRACO may use, and how. Read by the API (technology registry, SBOM import) and by tools/supplychain (CI licence check). Change it only through a reviewed pull request.",
+  "methods": {
+    "library": "Linked into or shipped with DIRACO's own code (NuGet, npm, PyPI packages).",
+    "service": "Runs unmodified as a separate service and is reached over a network API.",
+    "tool": "Used only while building, testing or scanning; never shipped or run in production.",
+    "reference": "Only studied for ideas; no code is copied or run."
+  },
+  "outcomes": {
+    "allowed": "May be used this way.",
+    "review": "Allowed only after someone checks and notes the conditions (for example keeping the library unmodified, or naming the exact licence).",
+    "owner": "Needs the owner to accept the licence terms first (critical approval).",
+    "forbidden": "May never be used this way in the closed platform."
+  },
+  "classes": {
+    "permissive": {
+      "label": "Permissive",
+      "licences": ["0BSD", "AFL-3.0", "Apache-1.1", "Apache-2.0", "Artistic-2.0", "BlueOak-1.0.0", "BSD-1-Clause", "BSD-2-Clause", "BSD-2-Clause-Patent", "BSD-3-Clause", "BSD-3-Clause-Clear", "BSD-4-Clause", "BSL-1.0", "CC-BY-3.0", "CC-BY-4.0", "CC0-1.0", "ISC", "JSON", "MIT", "MIT-0", "MIT-CMU", "MS-PL", "NCSA", "OFL-1.1", "PostgreSQL", "PSF-2.0", "Python-2.0", "Python-2.0.1", "Unicode-3.0", "Unicode-DFS-2016", "Unlicense", "UPL-1.0", "W3C", "WTFPL", "X11", "Zlib", "zlib-acknowledgement"],
+      "rules": { "library": "allowed", "service": "allowed", "tool": "allowed", "reference": "allowed" }
+    },
+    "weak-copyleft": {
+      "label": "Weak copyleft",
+      "licences": ["CDDL-1.0", "CDDL-1.1", "CC-BY-SA-4.0", "EPL-1.0", "EPL-2.0", "LGPL-2.0-only", "LGPL-2.0-or-later", "LGPL-2.1-only", "LGPL-2.1-or-later", "LGPL-3.0-only", "LGPL-3.0-or-later", "MPL-1.1", "MPL-2.0", "MS-RL"],
+      "rules": { "library": "review", "service": "allowed", "tool": "allowed", "reference": "allowed" }
+    },
+    "strong-copyleft": {
+      "label": "Strong copyleft",
+      "licences": ["GPL-2.0-only", "GPL-2.0-or-later", "GPL-3.0-only", "GPL-3.0-or-later", "OSL-3.0", "EUPL-1.2"],
+      "rules": { "library": "forbidden", "service": "owner", "tool": "allowed", "reference": "allowed" }
+    },
+    "network-copyleft": {
+      "label": "Network copyleft (AGPL)",
+      "licences": ["AGPL-1.0-only", "AGPL-1.0-or-later", "AGPL-3.0-only", "AGPL-3.0-or-later"],
+      "rules": { "library": "forbidden", "service": "owner", "tool": "review", "reference": "allowed" }
+    },
+    "source-available": {
+      "label": "Source available (not open source)",
+      "licences": ["BUSL-1.1", "Elastic-2.0", "SSPL-1.0", "PolyForm-Noncommercial-1.0.0", "PolyForm-Small-Business-1.0.0", "Commons-Clause", "CC-BY-NC-4.0", "CC-BY-NC-SA-4.0"],
+      "rules": { "library": "forbidden", "service": "owner", "tool": "owner", "reference": "allowed" }
+    },
+    "commercial": {
+      "label": "Commercial",
+      "licences": ["LicenseRef-Commercial", "LicenseRef-Proprietary"],
+      "rules": { "library": "owner", "service": "owner", "tool": "owner", "reference": "allowed" }
+    },
+    "unknown": {
+      "label": "Unknown or not stated",
+      "licences": ["NOASSERTION", "NONE", "UNLICENSED", "LicenseRef-Unknown"],
+      "rules": { "library": "review", "service": "review", "tool": "review", "reference": "allowed" }
+    }
+  },
+  "aliases": {
+    "Apache 2.0": "Apache-2.0", "Apache License 2.0": "Apache-2.0", "Apache License, Version 2.0": "Apache-2.0", "Apache-2": "Apache-2.0", "Apache2": "Apache-2.0",
+    "BSD": "BSD-3-Clause", "BSD 3-Clause": "BSD-3-Clause", "BSD-3": "BSD-3-Clause", "New BSD": "BSD-3-Clause", "BSD 2-Clause": "BSD-2-Clause", "Simplified BSD": "BSD-2-Clause",
+    "MIT License": "MIT", "The MIT License": "MIT", "Expat": "MIT",
+    "GPL-2.0": "GPL-2.0-only", "GPL-2.0+": "GPL-2.0-or-later", "GPL-3.0": "GPL-3.0-only", "GPL-3.0+": "GPL-3.0-or-later", "GPLv2": "GPL-2.0-only", "GPLv3": "GPL-3.0-only",
+    "LGPL-2.1": "LGPL-2.1-only", "LGPL-2.1+": "LGPL-2.1-or-later", "LGPL-3.0": "LGPL-3.0-only", "LGPL-3.0+": "LGPL-3.0-or-later",
+    "AGPL-3.0": "AGPL-3.0-only", "AGPL-3.0+": "AGPL-3.0-or-later", "AGPLv3": "AGPL-3.0-only",
+    "MPL 2.0": "MPL-2.0", "Mozilla Public License 2.0": "MPL-2.0",
+    "ISC License": "ISC", "Public Domain": "Unlicense", "CC0": "CC0-1.0", "Python Software Foundation License": "PSF-2.0",
+    "Business Source License 1.1": "BUSL-1.1", "Server Side Public License": "SSPL-1.0", "Elastic License 2.0": "Elastic-2.0", "Proprietary": "LicenseRef-Proprietary", "Commercial": "LicenseRef-Commercial"
+  },
+  "exceptions": {
+    "linking": ["Classpath-exception-2.0", "GCC-exception-3.1", "LLVM-exception", "Universal-FOSS-exception-1.0", "OpenJDK-assembly-exception-1.0"],
+    "note": "A GPL licence WITH a linking exception counts as weak copyleft; Apache-2.0 WITH LLVM-exception stays permissive."
+  },
+  "order": ["permissive", "weak-copyleft", "strong-copyleft", "network-copyleft", "source-available", "commercial", "unknown"]
+}

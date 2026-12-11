@@ -19,28 +19,31 @@
 </script>
 
 <SeoHead
-  title="Digital Books & Longform Literature — W1"
-  description="Explore independent digital books, essays, monographs, and longform literature on W1."
+  title="Digital Books & Longform Literature — Arabic Diraco"
+  description="Explore independent digital books, essays, monographs, and longform literature on Arabic Diraco."
 />
 
-<div class="container books-page">
-  <header class="page-header">
-    <h1 class="page-title">Digital Books & Literature</h1>
-    <p class="page-subtitle">Longform thinking, investigative monographs, essays, and literature formatted for an effortless reading experience.</p>
+<div class="ad-band">
+  <div class="ad-band-inner">
+    <h1 class="ad-title">Digital Books & Literature</h1>
+    <p class="ad-subtitle">Longform thinking, investigative monographs, essays, and literature formatted for an effortless reading experience.</p>
 
     <!-- Genre Filter Pills -->
-    <nav class="category-pills" aria-label="Book Genres">
+    <nav class="ad-chips" aria-label="Book Genres">
       {#each genres as g}
         <a
           href={g.href}
-          class="cat-pill"
+          class="ad-chip"
           class:active={(!data.selectedGenre && g.href === '/books') || (data.selectedGenre && g.href.includes(data.selectedGenre))}
         >
           {g.name}
         </a>
       {/each}
     </nav>
-  </header>
+  </div>
+</div>
+
+<div class="container books-page">
 
   {#if data.books && data.books.length > 0}
     <div class="books-grid">
@@ -48,7 +51,7 @@
         <MediaCard
           id={book.id}
           title={book.title}
-          creator={book.author || book.creator?.displayName || 'W1 Author'}
+          creator={book.author || book.creator?.displayName || 'Arabic Diraco Author'}
           artworkUrl={book.coverImageUrl}
           type="book"
           href="/books/{book.slug || book.id}"
@@ -83,60 +86,6 @@
   .books-page {
     padding-top: 2rem;
     padding-bottom: 4rem;
-  }
-
-  .page-header {
-    margin-bottom: 2.5rem;
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 1.5rem;
-  }
-
-  .page-title {
-    font-size: 2.5rem;
-    font-weight: 900;
-    letter-spacing: -0.03em;
-    color: var(--text-primary);
-  }
-
-  .page-subtitle {
-    font-size: 1.125rem;
-    color: var(--text-secondary);
-    margin-top: 0.5rem;
-    margin-bottom: 1.5rem;
-    max-width: 720px;
-  }
-
-  .category-pills {
-    display: flex;
-    gap: 0.5rem;
-    overflow-x: auto;
-    padding-bottom: 0.5rem;
-    scrollbar-width: none;
-  }
-
-  .category-pills::-webkit-scrollbar {
-    display: none;
-  }
-
-  .cat-pill {
-    padding: 0.4rem 1rem;
-    border-radius: var(--radius-full);
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--text-secondary);
-    background: var(--bg-secondary);
-    white-space: nowrap;
-    transition: all 0.15s ease;
-  }
-
-  .cat-pill:hover {
-    color: var(--text-primary);
-    background: var(--bg-tertiary);
-  }
-
-  .cat-pill.active {
-    background: var(--text-primary);
-    color: var(--bg-primary);
   }
 
   .books-grid {
